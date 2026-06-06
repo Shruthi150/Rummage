@@ -1,9 +1,19 @@
-import { initThemeToggle } from './theme.js';
-import { getCurrentUser, logout, showToast, initPasswordToggles } from './utils.js';
+import { getCurrentUser, logout, showToast } from './utils.js';
 import { getListings, createListing } from './api.js';
+
+const listingIcons = [
+  `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="1"/><path d="M17 7l-3.5 6.5"/></svg>`,
+  `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="12" cy="12" r="4"/></svg>`,
+  `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>`,
+  `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><rect x="6" y="4" width="12" height="7" rx="1"/><circle cx="12" cy="18" r="1.5"/></svg>`,
+  `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v6"/><path d="M6 8h12l-2 10H8L6 8Z"/><path d="M12 18v3"/><path d="M8 21h8"/></svg>`,
+  `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="9" width="20" height="6" rx="3"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg>`
+];
 
 // Global listings pool loaded from server
 let listings = [];
+let listingsLoading = false;
+let listingsLoadError = '';
 
 // Wishlist state
 let wishlist = [];
@@ -136,16 +146,26 @@ document.addEventListener('DOMContentLoaded', async () => {
      ========================================================================== */
 
   async function loadListingsFromServer() {
+    listingsLoading = true;
+    listingsLoadError = '';
+    renderFeedListings();
+
     try {
       const result = await getListings();
-      listings = result.listings || [];
-      
-      // Update views
+      listings = Array.isArray(result.listings) ? result.listings : [];
+      listingsLoading = false;
+      listingsLoadError = '';
+
       renderFeedListings();
+      renderMyListings();
       initializeSwiperDeck();
     } catch (err) {
       console.error('Failed to retrieve listings database:', err);
-      showToast('Offline mode: failed to load server listings.', 'error');
+      listingsLoading = false;
+      listingsLoadError = err.message || 'Failed to load listings.';
+      listings = [];
+      renderFeedListings();
+      showToast(listingsLoadError, 'error');
     }
   }
 
@@ -200,15 +220,79 @@ document.addEventListener('DOMContentLoaded', async () => {
      SEARCH & CATEGORY FILTERS
      ========================================================================== */
 
+  function normalizeText(value) {
+    return String(value || '').toLowerCase();
+  }
+
+  function matchesCategory(itemCategory, filterCategory) {
+    if (filterCategory === 'All') return true;
+    return normalizeText(itemCategory) === normalizeText(filterCategory);
+  }
+
   function filterFeedListings() {
+    const query = normalizeText(searchFilter);
     return listings.filter(item => {
-      const matchSearch = item.name.toLowerCase().includes(searchFilter.toLowerCase()) || 
-                          item.desc.toLowerCase().includes(searchFilter.toLowerCase());
-      
-      const matchCategory = categoryFilter === 'All' || item.category.toLowerCase() === categoryFilter.toLowerCase();
-      
+      const matchSearch = !query ||
+        normalizeText(item.name).includes(query) ||
+        normalizeText(item.desc).includes(query) ||
+        normalizeText(item.category).includes(query);
+
+      const matchCategory = matchesCategory(item.category, categoryFilter);
       return matchSearch && matchCategory;
     });
+  }
+
+  function createListingCard(item, index = 0) {
+    const card = document.createElement('div');
+    card.className = 'listing-feed-card';
+    card.style.animationDelay = `${Math.min(index * 0.04, 0.6)}s`;
+    card.addEventListener('click', () => openDetailModal(item));
+    card.innerHTML = `
+      <div class="listing-card-icon-wrapper ${item.colorClass || 'color-violet'}">
+        ${item.svg || listingIcons[0]}
+      </div>
+      <div class="listing-card-body">
+        <div class="listing-card-header">
+          <h4>${item.name || 'Untitled Item'}</h4>
+          <span class="listing-price-tag">${item.price || '$0'}</span>
+        </div>
+        <span class="listing-tag category-tag">${item.category || 'Misc'}</span>
+        <span class="listing-tag condition-tag">${item.condition || 'Unknown'}</span>
+        <p class="listing-desc">${item.desc || 'No description provided.'}</p>
+        <div class="listing-seller">Listed by @${item.seller || 'unknown'}</div>
+      </div>
+    `;
+    return card;
+  }
+
+  function renderLoadingSkeleton(container, count = 6) {
+    container.innerHTML = '';
+    const fragment = document.createDocumentFragment();
+    for (let i = 0; i < count; i++) {
+      const skeleton = document.createElement('div');
+      skeleton.className = 'listing-skeleton-card';
+      skeleton.innerHTML = `
+        <div class="skeleton-icon shimmer"></div>
+        <div class="skeleton-body">
+          <div class="skeleton-line shimmer" style="width: 70%"></div>
+          <div class="skeleton-line shimmer short"></div>
+          <div class="skeleton-line shimmer"></div>
+        </div>
+      `;
+      fragment.appendChild(skeleton);
+    }
+    container.appendChild(fragment);
+  }
+
+  function renderListingsGrid(container, items, emptyMessage) {
+    container.innerHTML = '';
+    if (items.length === 0) {
+      container.innerHTML = `<div class="empty-feed"><p>${emptyMessage}</p></div>`;
+      return;
+    }
+    const fragment = document.createDocumentFragment();
+    items.forEach((item, index) => fragment.appendChild(createListingCard(item, index)));
+    container.appendChild(fragment);
   }
 
   // Search input change handler
@@ -248,114 +332,58 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   // 1. Home tab active list grid
   function renderFeedListings() {
-    feedGrid.innerHTML = '';
-    const filtered = filterFeedListings();
-    
-    searchResultsCount.textContent = `Showing ${filtered.length} treasure${filtered.length === 1 ? '' : 's'} matching filters`;
-
-    if (filtered.length === 0) {
-      feedGrid.innerHTML = `
-        <div class="empty-feed">
-          <p>No listings matched your criteria. Try another keyword or browse different categories!</p>
-        </div>
-      `;
+    if (listingsLoading) {
+      searchResultsCount.textContent = 'Digging up treasures...';
+      renderLoadingSkeleton(feedGrid, 6);
       return;
     }
 
-    filtered.forEach(item => {
-      const card = document.createElement('div');
-      card.className = 'listing-feed-card';
-      card.addEventListener('click', () => openDetailModal(item));
-      card.innerHTML = `
-        <div class="listing-card-icon-wrapper ${item.colorClass}">
-          ${item.svg}
-        </div>
-        <div class="listing-card-body">
-          <div class="listing-card-header">
-            <h4>${item.name}</h4>
-            <span class="listing-price-tag">${item.price}</span>
-          </div>
-          <span class="listing-tag category-tag">${item.category}</span>
-          <span class="listing-tag condition-tag">${item.condition}</span>
-          <p class="listing-desc">${item.desc}</p>
-          <div class="listing-seller">Listed by @${item.seller}</div>
+    if (listingsLoadError) {
+      searchResultsCount.textContent = 'Could not load listings';
+      feedGrid.innerHTML = `
+        <div class="empty-feed error-feed">
+          <p>${listingsLoadError}</p>
+          <button type="button" class="retry-btn" id="btn-retry-listings">Try Again</button>
         </div>
       `;
-      feedGrid.appendChild(card);
-    });
+      document.getElementById('btn-retry-listings')?.addEventListener('click', loadListingsFromServer);
+      return;
+    }
+
+    const filtered = filterFeedListings();
+    searchResultsCount.textContent = filtered.length
+      ? `Showing ${filtered.length} treasure${filtered.length === 1 ? '' : 's'} matching filters`
+      : 'No treasures match your filters yet';
+
+    renderListingsGrid(
+      feedGrid,
+      filtered,
+      'No listings matched your criteria. Try another keyword or browse different categories!'
+    );
   }
 
   // 2. User's Own Listings
   function renderMyListings() {
-    myListingsGrid.innerHTML = '';
-    const myItems = listings.filter(item => item.seller === user.username);
-
-    if (myItems.length === 0) {
-      myListingsGrid.innerHTML = `
-        <div class="empty-feed">
-          <p>You haven't listed any items for sale yet. Click the "+" button in the bottom right corner to list one!</p>
-        </div>
-      `;
+    if (listingsLoading) {
+      renderLoadingSkeleton(myListingsGrid, 3);
       return;
     }
 
-    myItems.forEach(item => {
-      const card = document.createElement('div');
-      card.className = 'listing-feed-card';
-      card.addEventListener('click', () => openDetailModal(item));
-      card.innerHTML = `
-        <div class="listing-card-icon-wrapper ${item.colorClass}">
-          ${item.svg}
-        </div>
-        <div class="listing-card-body">
-          <div class="listing-card-header">
-            <h4>${item.name}</h4>
-            <span class="listing-price-tag">${item.price}</span>
-          </div>
-          <span class="listing-tag category-tag">${item.category}</span>
-          <span class="listing-tag condition-tag">${item.condition}</span>
-          <p class="listing-desc">${item.desc}</p>
-          <div class="listing-seller">Listed by @${item.seller}</div>
-        </div>
-      `;
-      myListingsGrid.appendChild(card);
-    });
+    const myItems = listings.filter(item => item.seller === user.username);
+    renderListingsGrid(
+      myListingsGrid,
+      myItems,
+      'You haven\'t listed any items for sale yet. Click the "+" button in the bottom right corner to list one!'
+    );
   }
 
   // 3. User's Wish List Grid
   function renderWishlist() {
-    wishlistGrid.innerHTML = '';
-    
-    if (wishlist.length === 0) {
-      wishlistGrid.innerHTML = `
-        <div class="empty-feed">
-          <p>Your wish list is empty! Go to Rummage Swipe or click items to save them here.</p>
-        </div>
-      `;
-      return;
-    }
-
-    wishlist.forEach(item => {
-      const card = document.createElement('div');
-      card.className = 'listing-feed-card';
-      card.addEventListener('click', () => openDetailModal(item));
-      card.innerHTML = `
-        <div class="listing-card-icon-wrapper ${item.colorClass}">
-          ${item.svg}
-        </div>
-        <div class="listing-card-body">
-          <div class="listing-card-header">
-            <h4>${item.name}</h4>
-            <span class="listing-price-tag">${item.price}</span>
-          </div>
-          <span class="listing-tag category-tag">${item.category}</span>
-          <span class="listing-tag condition-tag">${item.condition}</span>
-          <p class="listing-desc">${item.desc}</p>
-          <div class="listing-seller">Listed by @${item.seller}</div>
-        </div>
-      `;
-      wishlistGrid.appendChild(card);
-    });
+    renderListingsGrid(
+      wishlistGrid,
+      wishlist,
+      'Your wish list is empty! Go to Rummage Swipe or click items to save them here.'
+    );
   }
 
 
@@ -369,10 +397,10 @@ document.addEventListener('DOMContentLoaded', async () => {
     
     // Filter by swipe category selection
     swiperDeckItems = listings.filter(item => {
-      const matchesCategory = swipeCategoryFilter === 'All' || item.category === swipeCategoryFilter;
+      const categoryMatch = matchesCategory(item.category, swipeCategoryFilter);
       const notInWishlist = !wishlistIds.includes(item.id);
-      const notOwnItem = item.seller !== user.username; // Can't swipe own items
-      return matchesCategory && notInWishlist && notOwnItem;
+      const notOwnItem = item.seller !== user.username;
+      return categoryMatch && notInWishlist && notOwnItem;
     });
 
     swiperIndex = 0;

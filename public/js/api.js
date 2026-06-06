@@ -6,11 +6,24 @@ const API_BASE = '';
  * @returns {Promise<object>} JSON parsed object
  */
 async function handleResponse(response) {
-  const result = await response.json();
+  let result;
+  try {
+    result = await response.json();
+  } catch {
+    throw new Error('Server returned an invalid response. Make sure the Rummage server is running.');
+  }
   if (!response.ok || !result.success) {
     throw new Error(result.message || 'API request failed');
   }
   return result;
+}
+
+async function safeFetch(url, options) {
+  try {
+    return await fetch(url, options);
+  } catch {
+    throw new Error('Cannot reach the server. Run npm start and open http://localhost:3000');
+  }
 }
 
 /**
@@ -59,7 +72,7 @@ export async function signupVerify(signupToken, emailOtp, phoneOtp) {
  * Fetch all listings from server
  */
 export async function getListings() {
-  const response = await fetch(`${API_BASE}/api/listings`, {
+  const response = await safeFetch(`${API_BASE}/api/listings`, {
     method: 'GET'
   });
   return handleResponse(response);
@@ -70,7 +83,7 @@ export async function getListings() {
  * @param {object} listingData 
  */
 export async function createListing(listingData) {
-  const response = await fetch(`${API_BASE}/api/listings`, {
+  const response = await safeFetch(`${API_BASE}/api/listings`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(listingData)
