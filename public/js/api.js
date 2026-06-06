@@ -67,13 +67,25 @@ export async function signupInit(userData) {
  * Call the Signup Verify endpoint
  * @param {string} signupToken 
  * @param {string} emailOtp 
- * @param {string} phoneOtp 
  */
-export async function signupVerify(signupToken, emailOtp, phoneOtp) {
+export async function signupVerify(signupToken, emailOtp) {
   const response = await request(`${API_BASE}/api/signup-verify`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ signupToken, emailOtp, phoneOtp })
+    body: JSON.stringify({ signupToken, emailOtp })
+  });
+  return handleResponse(response);
+}
+
+/**
+ * Resend the signup verification code
+ * @param {string} signupToken
+ */
+export async function resendSignupOtp(signupToken) {
+  const response = await request(`${API_BASE}/api/signup-resend`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ signupToken })
   });
   return handleResponse(response);
 }

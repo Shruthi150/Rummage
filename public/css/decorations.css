@@ -53,6 +53,47 @@
   padding: 1.5rem;
 }
 
+@media (max-width: 767px) {
+  body {
+    background-attachment: scroll;
+  }
+
+  .blob {
+    filter: blur(55px);
+    opacity: 0.75;
+  }
+
+  .blob-1 {
+    width: 280px;
+    height: 280px;
+    top: -8%;
+    left: -18%;
+  }
+
+  .blob-2 {
+    width: 320px;
+    height: 320px;
+    bottom: -18%;
+    right: -18%;
+  }
+
+  .blob-3 {
+    width: 220px;
+    height: 220px;
+    top: 38%;
+    left: 52%;
+  }
+
+  .app-container {
+    padding: 1rem 1rem 4.5rem;
+  }
+
+  .main-footer {
+    padding: 1.5rem 0 0.5rem;
+    font-size: 0.75rem;
+  }
+}
+
 /* Typography Fonts styling */
 h2, h3, h4, .choice-card h3, .showcase-header h2, .form-header h2,
 .home-hero h2, .deck-card-info h3, .listing-card-header h4,

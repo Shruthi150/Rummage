@@ -49,7 +49,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       showToast('Initializing verification...', 'info');
       const result = await signupInit({ name, username, phone, email, password });
       
-      showToast('OTPs generated! Let\'s verify your details.', 'success');
+      showToast('Email verification code sent. Check your inbox.', 'success');
       
       // Redirect to OTP verification page
       setTimeout(() => {

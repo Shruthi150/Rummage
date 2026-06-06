@@ -7,6 +7,7 @@ const Listing = require('../models/Listing');
 const PendingSignup = require('../models/PendingSignup');
 const { setSessionCookie, setSignupCookie, setThemeCookie, clearAuthCookies, getCookieValue } = require('../utils/session');
 const { getCurrentUserFromRequest, buildUserPayload } = require('../utils/current-user');
+const { sendSignupOtpEmail, sendResendOtpEmail } = require('../utils/mailer');
 
 const router = express.Router();
 
@@ -26,6 +27,10 @@ async function getCurrentUserOrReject(req, res) {
 
 async function getWishlistListings(user) {
   return Listing.find({ id: { $in: user.wishlist || [] } }).sort({ id: -1 });
+}
+
+function createEmailOtp() {
+  return String(Math.floor(100000 + Math.random() * 900000));
 }
 
 router.post('/login', async (req, res) => {
@@ -78,12 +83,12 @@ router.post('/signup-init', async (req, res) => {
     }
 
     const signupToken = createToken();
+    const emailOtp = createEmailOtp();
     await PendingSignup.findOneAndUpdate(
       { token: signupToken },
       {
         token: signupToken,
-        emailOtp: '1234',
-        phoneOtp: '1234',
+        emailOtp,
         userData: { name, username, phone, email, password },
         expiresAt: new Date(Date.now() + 10 * 60 * 1000)
       },
@@ -92,10 +97,12 @@ router.post('/signup-init', async (req, res) => {
 
     setSignupCookie(res, signupToken);
 
+    await sendSignupOtpEmail(email, emailOtp, name);
+
     return res.json({
       success: true,
       signupToken,
-      message: 'Verification OTPs generated and sent to email & phone.'
+      message: 'A verification code has been sent to your email.'
     });
   } catch (error) {
     console.error('Signup init error:', error);
@@ -104,11 +111,11 @@ router.post('/signup-init', async (req, res) => {
 });
 
 router.post('/signup-verify', async (req, res) => {
-  const { emailOtp, phoneOtp } = req.body;
+  const { emailOtp } = req.body;
   const signupToken = req.body.signupToken || getCookieValue(req, 'rummage_signup_token');
 
-  if (!signupToken || !emailOtp || !phoneOtp) {
-    return res.status(400).json({ success: false, message: 'Verification details and OTPs are required.' });
+  if (!signupToken || !emailOtp) {
+    return res.status(400).json({ success: false, message: 'Verification details and email OTP are required.' });
   }
 
   const session = await PendingSignup.findOne({ token: signupToken });
@@ -116,15 +123,8 @@ router.post('/signup-verify', async (req, res) => {
     return res.status(400).json({ success: false, message: 'Signup session expired or invalid. Please sign up again.' });
   }
 
-  if (emailOtp !== session.emailOtp || phoneOtp !== session.phoneOtp) {
-    let errorMsg = 'Incorrect verification codes. Please try again.';
-    if (emailOtp !== session.emailOtp && phoneOtp === session.phoneOtp) {
-      errorMsg = 'Incorrect email OTP code.';
-    } else if (emailOtp === session.emailOtp && phoneOtp !== session.phoneOtp) {
-      errorMsg = 'Incorrect phone OTP code.';
-    }
-
-    return res.status(400).json({ success: false, message: errorMsg });
+  if (emailOtp !== session.emailOtp) {
+    return res.status(400).json({ success: false, message: 'Incorrect email OTP code.' });
   }
 
   try {
@@ -157,6 +157,36 @@ router.post('/signup-verify', async (req, res) => {
   } catch (error) {
     console.error('Signup verify error:', error);
     return res.status(500).json({ success: false, message: 'Failed to create user account.' });
+  }
+});
+
+router.post('/signup-resend', async (req, res) => {
+  const signupToken = req.body.signupToken || getCookieValue(req, 'rummage_signup_token');
+
+  if (!signupToken) {
+    return res.status(400).json({ success: false, message: 'Signup session expired or invalid. Please sign up again.' });
+  }
+
+  const session = await PendingSignup.findOne({ token: signupToken });
+  if (!session) {
+    return res.status(400).json({ success: false, message: 'Signup session expired or invalid. Please sign up again.' });
+  }
+
+  try {
+    const newEmailOtp = createEmailOtp();
+    session.emailOtp = newEmailOtp;
+    session.expiresAt = new Date(Date.now() + 10 * 60 * 1000);
+    await session.save();
+
+    await sendResendOtpEmail(session.userData.email, newEmailOtp, session.userData.name);
+
+    return res.json({
+      success: true,
+      message: 'A fresh verification code has been sent to your email.'
+    });
+  } catch (error) {
+    console.error('Resend OTP error:', error);
+    return res.status(500).json({ success: false, message: 'Failed to resend verification code.' });
   }
 });
 

@@ -15,8 +15,8 @@
 2. **Dedicated Separate Pages:**
    - Multi-page static templates (`login.html`, `signup.html`, `otp.html`, `home.html`) served by an Express backend.
    - Secure input layouts, password visibility toggles, and developer fallback modal warnings.
-3. **Double-OTP Verification:**
-   - Sign up verifies both email and phone numbers using separate OTP codes (for development, both are hardcoded to `1234`).
+3. **Email OTP Verification:**
+   - Sign up verifies the email address using a one-time passcode sent to the inbox.
 4. **Gamified Rummage Dashboard:**
    - **Home Feed:** Massive search input centered on screen alongside a horizontal category filter list and standard listing cards.
    - **Rummage Swipe Tab:** Tinder-style swiper card deck. Drag and swipe cards using your mouse cursor or press `ArrowLeft` (Pass) and `ArrowRight` (Save) keys. Flashes stamps and indicators.
@@ -53,7 +53,23 @@ Create a `.env` file in the project root and add your MongoDB connection string:
 MONGODB_URI=your_mongodb_connection_string
 ```
 
-### 4. Launch Development Server
+### 4. Configure Email SMTP
+Add one of the following SMTP setups so verification emails can be delivered:
+```bash
+SMTP_URL=your_smtp_connection_string
+```
+
+or:
+```bash
+SMTP_HOST=smtp.example.com
+SMTP_PORT=587
+SMTP_SECURE=false
+SMTP_USER=your_smtp_username
+SMTP_PASS=your_smtp_password
+EMAIL_FROM=Rummage <noreply@yourdomain.com>
+```
+
+### 5. Launch Development Server
 Start the server:
 ```bash
 npm run dev
@@ -63,7 +79,7 @@ You should see:
 Rummage server running on port 3000
 ```
 
-### 5. Open in Browser
+### 6. Open in Browser
 Visit the app at:
 ```text
 http://localhost:3000
@@ -98,7 +114,7 @@ To skip signup and explore the swiper/dashboard immediately, you can log in with
 To test registration and OTP verification:
 1. Click **Sign Up** on the landing page.
 2. Fill out all input fields and submit.
-3. On the OTP verification screen, input `1234` for both the Email OTP and Phone OTP fields to create your account!
+3. On the OTP verification screen, enter the 6-digit code sent to your email to create your account.
 
 ---
 
@@ -108,3 +124,5 @@ To test registration and OTP verification:
 - `node_modules/` is ignored, so only source files and deployment config are tracked.
 - The frontend stores no app data in `localStorage`; login state, theme, and wishlist data are all read from or written to MongoDB through the API.
 - The repo no longer depends on local JSON seed files at runtime.
+- To send real email OTPs, configure `SMTP_URL` or `SMTP_HOST`/`SMTP_PORT`/`SMTP_USER`/`SMTP_PASS` and optionally `EMAIL_FROM`.
+- The OTP screen includes a resend action that requests a fresh email code without restarting signup.

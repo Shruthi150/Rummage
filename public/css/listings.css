@@ -339,6 +339,100 @@
   to { transform: scale(1); }
 }
 
+@media (max-width: 767px) {
+  .search-section {
+    max-width: 100%;
+    margin: 1rem auto 0.75rem auto;
+  }
+
+  .search-fun-title {
+    font-size: 1.35rem;
+  }
+
+  .search-bar-wrapper input {
+    padding: 0.9rem 1rem 0.9rem 2.7rem;
+    font-size: 1rem;
+  }
+
+  .search-input-icon {
+    left: 0.95rem;
+    width: 18px;
+    height: 18px;
+  }
+
+  .search-or-divider {
+    margin: 1.25rem auto;
+    gap: 0.75rem;
+  }
+
+  .or-text {
+    font-size: 0.95rem;
+  }
+
+  .categories-vertical-section {
+    max-width: 100%;
+    margin-bottom: 2rem;
+  }
+
+  .categories-fun-subtitle {
+    font-size: 1rem;
+    margin-bottom: 1rem;
+  }
+
+  .category-box {
+    padding: 0.85rem 1rem;
+    font-size: 0.95rem;
+  }
+
+  .feed-header-panel {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .listings-grid-container {
+    gap: 1rem;
+  }
+
+  .listing-feed-card {
+    padding: 1rem;
+    border-radius: 6px;
+  }
+
+  .listing-card-header h4 {
+    font-size: 1rem;
+    white-space: normal;
+  }
+
+  .listing-price-tag {
+    font-size: 0.95rem;
+  }
+
+  .modal-card {
+    width: calc(100% - 1.2rem);
+    max-width: 460px;
+    padding: 1.4rem;
+    border-radius: 18px;
+  }
+
+  .create-fab-container {
+    bottom: 1rem;
+    right: 1rem;
+  }
+
+  .fab-btn {
+    width: 56px;
+    height: 56px;
+  }
+
+  .create-chat-bubble {
+    width: 190px;
+    right: 50px;
+    bottom: 58px;
+    padding: 0.8rem 1rem;
+    font-size: 0.78rem;
+  }
+}
+
 .modal-header {
   display: flex;
   justify-content: space-between;

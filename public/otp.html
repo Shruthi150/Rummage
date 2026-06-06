@@ -69,8 +69,8 @@
       <section class="view-section active">
         <div class="form-container">
           <div class="form-header">
-            <h2>Double Check!</h2>
-            <p>We've sent separate verification codes to verify your details.</p>
+            <h2>Check Your Email</h2>
+            <p>We sent a 6-digit verification code to the email address you used for signup.</p>
           </div>
 
           <form id="form-otp" novalidate>
@@ -80,16 +80,7 @@
                 <input type="text" id="otp-email" name="emailOtp" placeholder="Enter Email OTP" maxlength="6" required autocomplete="off">
                 <span class="input-badge email-badge">Email OTP</span>
               </div>
-              <small class="help-text">Hint: Hardcoded as <strong>1234</strong></small>
-            </div>
-
-            <div class="form-group">
-              <label for="otp-phone">Phone Verification Code</label>
-              <div class="input-wrapper otp-wrapper">
-                <input type="text" id="otp-phone" name="phoneOtp" placeholder="Enter Phone OTP" maxlength="6" required autocomplete="off">
-                <span class="input-badge phone-badge">Phone OTP</span>
-              </div>
-              <small class="help-text">Hint: Hardcoded as <strong>1234</strong></small>
+              <small class="help-text">Enter the code from your email to continue.</small>
             </div>
 
             <button type="submit" id="btn-otp-submit" class="submit-btn success-color">
@@ -101,6 +92,8 @@
           </form>
 
           <div class="form-footer">
+            <button type="button" id="btn-otp-resend" class="text-link accent-text">Resend verification code</button>
+            <span class="footer-divider">•</span>
             <button type="button" id="btn-otp-cancel" class="text-link danger-text" onclick="window.location.href='signup.html'">&larr; Back to sign up</button>
           </div>
         </div>
