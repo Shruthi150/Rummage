@@ -1,22 +1,26 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="light">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Rummage - Dashboard</title>
   <meta name="description" content="Manage your Rummage profile and find treasures.">
-  
+
   <!-- Google Fonts for Modern Typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bungee&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
-  
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bungee&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap"
+    rel="stylesheet">
+
   <!-- Theme Setup Script -->
   <script type="module" src="js/theme.js"></script>
-  
+
   <!-- Main Stylesheet -->
   <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
   <!-- Background Decorative Shapes -->
   <div class="blob blob-1"></div>
@@ -25,11 +29,12 @@
 
   <!-- App Wrapper -->
   <div class="app-container">
-    
+
     <!-- Top Navigation Bar -->
     <header class="main-header">
       <div class="logo-area" id="logo-home-link" role="button" tabindex="0">
-        <svg class="logo-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <svg class="logo-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
           <circle cx="11" cy="11" r="8"></circle>
           <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
           <path d="M11 7a4 4 0 0 0-4 4"></path>
@@ -40,21 +45,29 @@
       <!-- Navigation Tabs -->
       <nav class="header-nav">
         <button id="nav-tab-home" class="nav-tab active">Home</button>
-        <button id="nav-tab-swipe" class="nav-tab swipe-nav-tab">Rummage Swipe 🎲</button>
         <button id="nav-tab-my-listings" class="nav-tab">My Listings</button>
         <button id="nav-tab-wishlist" class="nav-tab">Wish List</button>
+        <button id="nav-tab-chat" class="nav-tab">Chat</button>
       </nav>
-      
+
       <!-- Right Side Controls (Profile & Swiping Theme Switch) -->
       <div class="header-right-controls">
         <!-- Swiping Theme Toggle Slider -->
         <div class="theme-swipe-container" title="Swipe to change theme!">
-          <svg class="slider-icon sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line></svg>
+          <svg class="slider-icon sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+          </svg>
           <label class="theme-swipe-switch">
             <input type="checkbox" id="theme-swipe-input">
             <span class="theme-swipe-slider"></span>
           </label>
-          <svg class="slider-icon moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+          <svg class="slider-icon moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
         </div>
 
         <button id="nav-tab-profile" class="profile-icon-btn" aria-label="View profile details">
@@ -75,46 +88,111 @@
            1. HOME TAB PANEL (SEARCH & BROWSE LISTINGS)
            ========================================== -->
       <div id="panel-home" class="tab-panel active">
-        
+
+        <!-- Neubrutalist Marquee -->
+        <div class="marquee-container">
+          <div class="marquee-text">
+            <span class="pacman">ᗧ</span> <span class="dot">•</span> <span class="dot">•</span> <span
+              class="dot">•</span> <span class="ghost-teal">ᗣ</span> <span class="dot">•</span> <span
+              class="dot">•</span> <span class="dot">•</span> ✦ SITUATIONSHIPS ARE TEMPORARY, PRE-LOVED TREASURES ARE
+            FOREVER ✦ SWIPE & FIND YOUR MEANT TO BE ✦ BROWSE COOL ITEMS ✦
+            <span class="pacman">ᗧ</span> <span class="dot">•</span> <span class="dot">•</span> <span
+              class="dot">•</span> <span class="ghost-pink">ᗣ</span> <span class="dot">•</span> <span
+              class="dot">•</span> <span class="dot">•</span> ✦ SITUATIONSHIPS ARE TEMPORARY, PRE-LOVED TREASURES ARE
+            FOREVER ✦ SWIPE & FIND YOUR MEANT TO BE ✦ BROWSE COOL ITEMS ✦
+            <span class="pacman">ᗧ</span> <span class="dot">•</span> <span class="dot">•</span> <span
+              class="dot">•</span> <span class="ghost-teal">ᗣ</span> <span class="dot">•</span> <span
+              class="dot">•</span> <span class="dot">•</span> ✦ SITUATIONSHIPS ARE TEMPORARY, PRE-LOVED TREASURES ARE
+            FOREVER ✦ SWIPE & FIND YOUR MEANT TO BE ✦ BROWSE COOL ITEMS ✦
+          </div>
+        </div>
+
         <!-- Center Large Search Bar -->
-        <div class="search-section">
-          <div class="search-bar-wrapper">
-            <svg class="search-input-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="11" cy="11" r="8"></circle>
-              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-            </svg>
-            <input type="text" id="search-input" placeholder="Search Rummage listings... (e.g. Polaroid, Schwinn)" autocomplete="off">
+        <div class="search-section-wrapper">
+          <h2 class="search-fun-title">Search for what your heart desires ✦</h2>
+          <div class="search-section">
+            <div class="search-bar-wrapper">
+              <svg class="search-input-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <input type="text" id="search-input" placeholder="Search Rummage listings... (e.g. Polaroid, Schwinn)"
+                autocomplete="off">
+            </div>
           </div>
         </div>
 
-        <!-- Browse By Categories -->
-        <div class="categories-section">
-          <span class="categories-title">Browse by Category:</span>
-          <div class="categories-bar" id="category-filter-list">
-            <button class="cat-btn active" data-category="All">All</button>
-            <button class="cat-btn" data-category="Audio & Sound">Audio & Sound</button>
-            <button class="cat-btn" data-category="Video Games">Video Games</button>
-            <button class="cat-btn" data-category="Cameras & Film">Cameras & Film</button>
-            <button class="cat-btn" data-category="Sporting Goods">Sporting Goods</button>
-            <button class="cat-btn" data-category="Home & Decor">Home & Decor</button>
-            <button class="cat-btn" data-category="Retro Fashion">Retro Fashion</button>
-            <button class="cat-btn" data-category="Books & Comics">Books & Comics</button>
-            <button class="cat-btn" data-category="Musical Instruments">Musical Instruments</button>
-            <button class="cat-btn" data-category="Toys & Hobbies">Toys & Hobbies</button>
-            <button class="cat-btn" data-category="Bicycles & Ride-ons">Bicycles & Ride-ons</button>
+        <!-- OR Divider -->
+        <div class="search-or-divider">
+          <span class="or-line"></span>
+          <span class="or-text">or</span>
+          <span class="or-line"></span>
+        </div>
+
+        <!-- Browse By Categories (Vertical Stack of Nice Boxes) -->
+        <div class="categories-vertical-section">
+          <h3 class="categories-fun-subtitle">Know what you want? Search in specific categories!</h3>
+          <div class="categories-vertical-list" id="category-filter-list">
+            <button class="category-box" data-category="All">
+              <span>🎲 All Categories</span>
+              <span class="box-arrow">&rarr;</span>
+            </button>
+            <button class="category-box" data-category="Audio & Sound">
+              <span>🎵 Audio & Sound</span>
+              <span class="box-arrow">&rarr;</span>
+            </button>
+            <button class="category-box" data-category="Video Games">
+              <span>🎮 Video Games</span>
+              <span class="box-arrow">&rarr;</span>
+            </button>
+            <button class="category-box" data-category="Cameras & Film">
+              <span>📷 Cameras & Film</span>
+              <span class="box-arrow">&rarr;</span>
+            </button>
+            <button class="category-box" data-category="Sporting Goods">
+              <span>⚽ Sporting Goods</span>
+              <span class="box-arrow">&rarr;</span>
+            </button>
+            <button class="category-box" data-category="Home & Decor">
+              <span>🏠 Home & Decor</span>
+              <span class="box-arrow">&rarr;</span>
+            </button>
+            <button class="category-box" data-category="Retro Fashion">
+              <span>👕 Retro Fashion</span>
+              <span class="box-arrow">&rarr;</span>
+            </button>
+            <button class="category-box" data-category="Books & Comics">
+              <span>📚 Books & Comics</span>
+              <span class="box-arrow">&rarr;</span>
+            </button>
+            <button class="category-box" data-category="Musical Instruments">
+              <span>🎸 Musical Instruments</span>
+              <span class="box-arrow">&rarr;</span>
+            </button>
+            <button class="category-box" data-category="Toys & Hobbies">
+              <span>🧸 Toys & Hobbies</span>
+              <span class="box-arrow">&rarr;</span>
+            </button>
+            <button class="category-box" data-category="Bicycles & Ride-ons">
+              <span>🚲 Bicycles & Ride-ons</span>
+              <span class="box-arrow">&rarr;</span>
+            </button>
           </div>
         </div>
 
-        <!-- listings feed grid -->
-        <div class="feed-header-panel">
-          <div>
-            <h3>✦ All Active Listings</h3>
-            <p class="feed-sub" id="search-results-count">Digging up treasures...</p>
+        <!-- Listings Results Grid (Hidden by Default) -->
+        <div id="listings-results-section" class="listings-results-section hidden margin-top-4">
+          <div class="feed-header-panel">
+            <div>
+              <h3 id="feed-results-title">✦ Active Listings</h3>
+              <p class="feed-sub" id="search-results-count">Select a category above to browse treasures...</p>
+            </div>
           </div>
-        </div>
 
-        <div id="listings-feed-grid" class="listings-grid-container margin-top-3">
-          <!-- Populated dynamically -->
+          <div id="listings-feed-grid" class="listings-grid-container margin-top-3">
+            <!-- Populated dynamically -->
+          </div>
         </div>
 
       </div>
@@ -122,83 +200,7 @@
       <!-- ==========================================
            2. RUMMAGE SWIPE TAB PANEL (GAMIFIED SWIPER)
            ========================================== -->
-      <div id="panel-swipe" class="tab-panel hidden">
-        
-        <div class="swiper-section-container">
-          
-          <div class="swiper-instructions">
-            <span class="inst-pill">Swipe to find your one (thing) 🎲</span>
-            <p>Use keyboard <strong>&larr; Left Arrow</strong> (Pass) or <strong>&rarr; Right Arrow</strong> (Save), or drag cards using your cursor!</p>
-          </div>
-
-          <!-- Swiper Category selector under instructions -->
-          <div class="swipe-category-select-wrapper">
-            <label class="swipe-cat-label">Choose Category to Rummage:</label>
-            <div class="categories-bar swipe-categories-bar" id="swipe-category-filter-list">
-              <button class="cat-btn active" data-category="All">All</button>
-              <button class="cat-btn" data-category="Audio & Sound">Audio & Sound</button>
-              <button class="cat-btn" data-category="Video Games">Video Games</button>
-              <button class="cat-btn" data-category="Cameras & Film">Cameras & Film</button>
-              <button class="cat-btn" data-category="Sporting Goods">Sporting Goods</button>
-              <button class="cat-btn" data-category="Home & Decor">Home & Decor</button>
-              <button class="cat-btn" data-category="Retro Fashion">Retro Fashion</button>
-              <button class="cat-btn" data-category="Books & Comics">Books & Comics</button>
-              <button class="cat-btn" data-category="Musical Instruments">Musical Instruments</button>
-              <button class="cat-btn" data-category="Toys & Hobbies">Toys & Hobbies</button>
-              <button class="cat-btn" data-category="Bicycles & Ride-ons">Bicycles & Ride-ons</button>
-            </div>
-          </div>
-
-          <!-- Card stack container -->
-          <div class="swiper-deck-wrapper">
-            <!-- Swipe overlays -->
-            <div id="swipe-overlay-skip" class="swipe-stamp-overlay stamp-skip">PASS</div>
-            <div id="swipe-overlay-keep" class="swipe-stamp-overlay stamp-keep">SAVE</div>
-
-            <div class="swipe-deck" id="swipe-card-deck">
-              <!-- Swiper Cards are dynamically inserted here -->
-              <div class="deck-empty-state hidden" id="swiper-empty-state">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/>
-                </svg>
-                <h4>End of the Deck!</h4>
-                <p>Try switching categories or check back later for new items.</p>
-                <button id="btn-reset-swiper" class="reset-deck-btn">Rummage Again 🎲</button>
-              </div>
-            </div>
-
-            <!-- Manual Swipe Controls -->
-            <div class="swiper-controls">
-              <button id="btn-swipe-left" class="swipe-btn skip-btn" aria-label="Swipe Left / Dislike">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <line x1="18" y1="6" x2="6" y2="18"></line>
-                  <line x1="6" y1="6" x2="18" y2="18"></line>
-                </svg>
-              </button>
-              
-              <button id="btn-swipe-right" class="swipe-btn like-btn" aria-label="Swipe Right / Like">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
-                </svg>
-              </button>
-            </div>
-          </div>
-
-          <!-- Stop Swiping minimizing button -->
-          <div class="stop-swiping-container">
-            <button id="btn-stop-swiping" class="stop-swiping-btn">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
-                <line x1="9" y1="9" x2="15" y2="15"></line>
-                <line x1="15" y1="9" x2="9" y2="15"></line>
-              </svg>
-              <span>Stop Swiping</span>
-            </button>
-          </div>
-
-        </div>
-
-      </div>
+      <div id="panel-swipe" class="tab-panel hidden"></div>
 
       <!-- ==========================================
            3. MY LISTINGS TAB PANEL
@@ -220,6 +222,23 @@
         <div class="tab-panel-header">
           <h2>My Wish List ❤️</h2>
           <p>Items you liked and saved while rummaging</p>
+
+          <div class="wishlist-filter-container margin-top-2">
+            <label for="wishlist-category-filter" class="wishlist-filter-label">Filter by Category:</label>
+            <select id="wishlist-category-filter" class="wishlist-category-select">
+              <option value="All">All Categories 🎲</option>
+              <option value="Audio & Sound">🎵 Audio & Sound</option>
+              <option value="Video Games">🎮 Video Games</option>
+              <option value="Cameras & Film">📷 Cameras & Film</option>
+              <option value="Sporting Goods">⚽ Sporting Goods</option>
+              <option value="Home & Decor">🏠 Home & Decor</option>
+              <option value="Retro Fashion">👕 Retro Fashion</option>
+              <option value="Books & Comics">📚 Books & Comics</option>
+              <option value="Musical Instruments">🎸 Musical Instruments</option>
+              <option value="Toys & Hobbies">🧸 Toys & Hobbies</option>
+              <option value="Bicycles & Ride-ons">🚲 Bicycles & Ride-ons</option>
+            </select>
+          </div>
         </div>
         <div id="wishlist-grid" class="listings-grid-container margin-top-3">
           <!-- Saved listings populated by JS -->
@@ -232,9 +251,9 @@
       <div id="panel-profile" class="tab-panel hidden">
         <div class="tab-panel-header">
           <h2>My Rummage Profile</h2>
-          <p>Manage your account settings and details</p>
+          <p>Edit and manage your account settings and details</p>
         </div>
-        
+
         <div class="profile-card margin-top-3 max-width-profile">
           <div class="profile-card-header">
             <div class="avatar-large" id="profile-avatar">U</div>
@@ -243,31 +262,178 @@
               <span class="username-badge" id="profile-display-username">@username</span>
             </div>
           </div>
-          
+
           <hr class="card-divider">
 
-          <div class="profile-details-grid">
-            <div class="detail-item">
-              <span class="detail-label">Email Address</span>
-              <span class="detail-value" id="profile-display-email">user@example.com</span>
+          <form id="form-profile-edit" class="profile-edit-form" novalidate>
+            <div class="form-group">
+              <label for="profile-edit-name">Full Name</label>
+              <div class="input-wrapper">
+                <input type="text" id="profile-edit-name" name="name" required>
+              </div>
             </div>
-            <div class="detail-item">
-              <span class="detail-label">Phone Number</span>
-              <span class="detail-value" id="profile-display-phone">9876543210</span>
+
+            <div class="form-group">
+              <label for="profile-edit-username">Username</label>
+              <div class="input-wrapper">
+                <input type="text" id="profile-edit-username" name="username" required>
+              </div>
             </div>
-          </div>
+
+            <div class="form-group">
+              <label for="profile-edit-email">Email Address</label>
+              <div class="input-wrapper">
+                <input type="email" id="profile-edit-email" name="email" required>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="profile-edit-phone">Phone Number</label>
+              <div class="input-wrapper">
+                <input type="text" id="profile-edit-phone" name="phone" required>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="profile-edit-address">Address</label>
+              <div class="input-wrapper">
+                <input type="text" id="profile-edit-address" name="address">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="profile-edit-bio">Bio / About You</label>
+              <div class="input-wrapper">
+                <textarea id="profile-edit-bio" name="bio" rows="3" style="width: 100%; font-family: inherit; font-size: inherit; padding: 10px; border: var(--border-width) solid var(--card-border); border-radius: 4px; box-shadow: 2px 2px 0 var(--card-border); outline: none; background: var(--input-bg); color: var(--text-primary); box-sizing: border-box; resize: vertical;"></textarea>
+              </div>
+            </div>
+
+            <button type="submit" id="btn-profile-save" class="submit-btn success-color margin-top-2">
+              <span>Save Changes</span>
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
+                <polyline points="17 21 17 13 7 13 7 21"></polyline>
+                <polyline points="7 3 7 8 15 8"></polyline>
+              </svg>
+            </button>
+          </form>
 
           <hr class="card-divider">
 
           <div class="home-actions">
             <button id="btn-logout" class="logout-btn">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
                 <polyline points="16 17 21 12 16 7"></polyline>
                 <line x1="21" y1="12" x2="9" y2="12"></line>
               </svg>
               <span>Log Out</span>
             </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==========================================
+           6. CHAT TAB PANEL (INBOX WORK IN PROGRESS)
+           ========================================== -->
+      <div id="panel-chat" class="tab-panel hidden">
+        <div class="tab-panel-header">
+          <h2>Inbox & Chat 💬</h2>
+          <p>Connect with other swipers to arrange trade pick-ups</p>
+        </div>
+
+        <div class="chat-container margin-top-3">
+          <!-- Left Column: Conversations List -->
+          <div class="chat-sidebar chat-clickable">
+            <div class="sidebar-search chat-clickable">
+              <input type="text" placeholder="Search chats..." class="chat-clickable">
+            </div>
+            
+            <div class="conversations-list chat-clickable">
+              <!-- Conversation Item 1 -->
+              <div class="conversation-item active chat-clickable">
+                <div class="conversation-avatar chat-clickable">JD</div>
+                <div class="conversation-info chat-clickable">
+                  <div class="conversation-header chat-clickable">
+                    <span class="conversation-name chat-clickable">Jane Doe</span>
+                    <span class="conversation-time chat-clickable">10:42 AM</span>
+                  </div>
+                  <p class="conversation-preview chat-clickable">Hey! Is the Retro Polaroid camera still available for swap?</p>
+                </div>
+              </div>
+
+              <!-- Conversation Item 2 -->
+              <div class="conversation-item chat-clickable">
+                <div class="conversation-avatar chat-clickable">BS</div>
+                <div class="conversation-info chat-clickable">
+                  <div class="conversation-header chat-clickable">
+                    <span class="conversation-name chat-clickable">Bob Smith</span>
+                    <span class="conversation-time chat-clickable">Yesterday</span>
+                  </div>
+                  <p class="conversation-preview chat-clickable">Thanks for the record player! Works great.</p>
+                </div>
+              </div>
+
+              <!-- Conversation Item 3 -->
+              <div class="conversation-item chat-clickable">
+                <div class="conversation-avatar chat-clickable">AL</div>
+                <div class="conversation-info chat-clickable">
+                  <div class="conversation-header chat-clickable">
+                    <span class="conversation-name chat-clickable">Alice Love</span>
+                    <span class="conversation-time chat-clickable">Jun 4</span>
+                  </div>
+                  <p class="conversation-preview chat-clickable">Can we meet near the downtown subway station?</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Message View pane -->
+          <div class="chat-pane chat-clickable">
+            <!-- Chat Pane Header -->
+            <div class="chat-pane-header chat-clickable">
+              <div class="conversation-avatar chat-clickable">JD</div>
+              <div class="chat-user-details chat-clickable">
+                <h4 class="chat-clickable">Jane Doe</h4>
+                <span class="chat-clickable">Active 5m ago</span>
+              </div>
+            </div>
+
+            <!-- Messages Stream -->
+            <div class="chat-messages chat-clickable">
+              <div class="message-bubble received chat-clickable">
+                <p class="chat-clickable">Hello! I saw your listing for the Retro Polaroid Sun 600 Camera.</p>
+                <span class="message-time chat-clickable">10:38 AM</span>
+              </div>
+              
+              <div class="message-bubble sent chat-clickable">
+                <p class="chat-clickable">Hey Jane! Yes, it's still available. Excellent condition, includes a box of film too.</p>
+                <span class="message-time chat-clickable">10:40 AM</span>
+              </div>
+
+              <div class="message-bubble received chat-clickable">
+                <p class="chat-clickable">Awesome! I have a vintage skateboard in great condition to trade, or I can purchase it. Is the camera still available for swap?</p>
+                <span class="message-time chat-clickable">10:42 AM</span>
+              </div>
+              
+              <!-- WORK IN PROGRESS chat bubble -->
+              <div class="message-bubble received chat-clickable" style="background: var(--color-yellow); border-color: var(--color-black); color: var(--color-black);">
+                <p class="chat-clickable"><strong>[SYSTEM]</strong> WORK IN PROGRESS, not implemented.</p>
+                <span class="message-time chat-clickable">System</span>
+              </div>
+            </div>
+            <div class="chat-input-bar chat-clickable">
+              <button class="chat-addon-btn chat-clickable" aria-label="Add attachment">+</button>
+              <input type="text" placeholder="Type your message..." class="chat-input chat-clickable">
+              <button class="chat-send-btn chat-clickable">
+                <span>Send</span>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="chat-clickable">
+                  <line x1="22" y1="2" x2="11" y2="13" class="chat-clickable"></line>
+                  <polygon points="22 2 15 22 11 13 2 9 22 2" class="chat-clickable"></polygon>
+                </svg>
+              </button>
+            </div>
           </div>
         </div>
       </div>
@@ -281,19 +447,37 @@
 
   </div>
 
-  <!-- FLOATING ACTION BUTTON (FAB) IN BOTTOM RIGHT -->
-  <button id="fab-create-listing" class="fab-btn" aria-label="List a new item">
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-      <line x1="12" y1="5" x2="12" y2="19"></line>
-      <line x1="5" y1="12" x2="19" y2="12"></line>
-    </svg>
-  </button>
+  <!-- Swipe FAB and Chat Bubble Container -->
+  <div id="swipe-fab-container" class="swipe-fab-container">
+    <div class="swipe-chat-bubble">
+      An item is gonna be with you for longer than your <span class="highlight-pink">situationship</span>.<br>
+      So swipe & find your <span class="highlight-teal">"one"</span>!
+    </div>
+    <button id="fab-swipe-trigger" class="fab-btn-left" aria-label="Rummage Swipe">
+      🎲
+    </button>
+  </div>
+
+  <!-- FLOATING ACTION BUTTON (FAB) IN BOTTOM RIGHT + CHAT BUBBLE -->
+  <div id="create-fab-container" class="create-fab-container">
+    <div class="create-chat-bubble">
+      Tired of your things? Someone else might want them!<br>
+      <span class="highlight-violet">Add your listing here!</span>
+    </div>
+    <button id="fab-create-listing" class="fab-btn" aria-label="List a new item">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+        stroke-linecap="round" stroke-linejoin="round">
+        <line x1="12" y1="5" x2="12" y2="19"></line>
+        <line x1="5" y1="12" x2="19" y2="12"></line>
+      </svg>
+    </button>
+  </div>
 
   <!-- POPUP MODAL: CREATE LISTING -->
   <div id="listing-modal" class="modal-overlay hidden" role="dialog" aria-modal="true">
     <div class="modal-card">
       <div class="modal-header">
-        <h3>List Pre-loved Treasure 📦</h3>
+        <h3>List Pre-loved Treasure </h3>
         <button id="btn-close-list-modal" class="close-btn" aria-label="Close modal">&times;</button>
       </div>
       <form id="form-create-listing" novalidate>
@@ -330,7 +514,8 @@
           <div class="form-group">
             <label for="list-desc">Item Description</label>
             <div class="input-wrapper">
-              <input type="text" id="list-desc" name="desc" placeholder="e.g. Vintage sound blaster with tape deck" required>
+              <input type="text" id="list-desc" name="desc" placeholder="e.g. Vintage sound blaster with tape deck"
+                required>
             </div>
           </div>
         </div>
@@ -360,7 +545,7 @@
             <p id="detail-item-seller">Listed by @seller</p>
           </div>
         </div>
-        
+
         <hr class="card-divider">
 
         <div class="detail-description-section">
@@ -374,7 +559,25 @@
     </div>
   </div>
 
+  <!-- POPUP MODAL: STOP SWIPING DIALOG CHOICE -->
+  <div id="stop-swiping-modal" class="modal-overlay hidden" role="dialog" aria-modal="true">
+    <div class="modal-card stop-swiping-modal-card">
+      <div class="modal-header">
+        <h3>Leaving Swiper? 🎲</h3>
+        <button id="btn-close-stop-modal" class="close-btn" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="modal-body text-center">
+        <p class="stop-modal-text">What would you like to do next?</p>
+      </div>
+      <div class="modal-footer stop-modal-actions">
+        <button id="btn-stop-review-wishlist" class="modal-btn success-color">Review Wishlist ❤️</button>
+        <button id="btn-stop-go-home" class="modal-btn secondary-color">I am tired, take me home 🏠</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Script logic -->
   <script type="module" src="js/home.js"></script>
 </body>
+
 </html>

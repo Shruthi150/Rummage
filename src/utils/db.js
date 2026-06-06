@@ -1,78 +1,78 @@
+const mongoose = require('mongoose');
+const bcrypt = require('bcryptjs');
 const fs = require('fs');
 const path = require('path');
 
-const USERS_FILE = path.join(__dirname, '..', '..', 'users.json');
-const LISTINGS_FILE = path.join(__dirname, '..', '..', 'listings.json');
+const User = require('../models/User');
+const Listing = require('../models/Listing');
 
-/**
- * Reads users list from JSON database file
- * @returns {Array} List of users
- */
-function readUsers() {
+const MONGODB_URI = process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/rummage';
+
+async function connectDB() {
   try {
-    if (!fs.existsSync(USERS_FILE)) {
-      fs.writeFileSync(USERS_FILE, JSON.stringify([], null, 2));
-      return [];
+    await mongoose.connect(MONGODB_URI);
+    console.log('MongoDB Connected successfully! 🍃');
+    await runMigration();
+  } catch (err) {
+    console.error('MongoDB connection error:', err);
+    process.exit(1);
+  }
+}
+
+async function runMigration() {
+  try {
+    const userCount = await User.countDocuments();
+    const listingCount = await Listing.countDocuments();
+
+    const USERS_FILE = path.join(__dirname, '..', '..', 'users.json');
+    const LISTINGS_FILE = path.join(__dirname, '..', '..', 'listings.json');
+
+    // Migrate Users
+    if (userCount === 0 && fs.existsSync(USERS_FILE)) {
+      console.log('Migrating users from users.json to MongoDB...');
+      const rawUsers = JSON.parse(fs.readFileSync(USERS_FILE, 'utf8') || '[]');
+      
+      const usersToInsert = [];
+      for (const u of rawUsers) {
+        // Hash password if not already hashed
+        let hashedPassword = u.password;
+        if (!hashedPassword.startsWith('$2a$') && !hashedPassword.startsWith('$2b$')) {
+          hashedPassword = await bcrypt.hash(u.password, 10);
+        }
+        usersToInsert.push({
+          name: u.name,
+          username: u.username,
+          phone: u.phone,
+          email: u.email,
+          password: hashedPassword,
+          address: u.address || '',
+          bio: u.bio || ''
+        });
+      }
+
+      if (usersToInsert.length > 0) {
+        await User.insertMany(usersToInsert);
+        console.log(`Migrated ${usersToInsert.length} users successfully!`);
+      }
     }
-    const data = fs.readFileSync(USERS_FILE, 'utf8');
-    return JSON.parse(data || '[]');
-  } catch (error) {
-    console.error('Error reading users file:', error);
-    return [];
-  }
-}
 
-/**
- * Writes users list back to JSON database file
- * @param {Array} users 
- * @returns {Boolean} success indicator
- */
-function writeUsers(users) {
-  try {
-    fs.writeFileSync(USERS_FILE, JSON.stringify(users, null, 2));
-    return true;
-  } catch (error) {
-    console.error('Error writing to users file:', error);
-    return false;
-  }
-}
-
-/**
- * Reads listings list from JSON database file
- * @returns {Array} List of listings
- */
-function readListings() {
-  try {
-    if (!fs.existsSync(LISTINGS_FILE)) {
-      fs.writeFileSync(LISTINGS_FILE, JSON.stringify([], null, 2));
-      return [];
+    // Migrate Listings
+    if (listingCount === 0 && fs.existsSync(LISTINGS_FILE)) {
+      console.log('Migrating listings from listings.json to MongoDB...');
+      const rawListings = JSON.parse(fs.readFileSync(LISTINGS_FILE, 'utf8') || '[]');
+      
+      if (rawListings.length > 0) {
+        await Listing.insertMany(rawListings);
+        console.log(`Migrated ${rawListings.length} listings successfully!`);
+      }
     }
-    const data = fs.readFileSync(LISTINGS_FILE, 'utf8');
-    return JSON.parse(data || '[]');
-  } catch (error) {
-    console.error('Error reading listings file:', error);
-    return [];
-  }
-}
-
-/**
- * Writes listings list back to JSON database file
- * @param {Array} listings 
- * @returns {Boolean} success indicator
- */
-function writeListings(listings) {
-  try {
-    fs.writeFileSync(LISTINGS_FILE, JSON.stringify(listings, null, 2));
-    return true;
-  } catch (error) {
-    console.error('Error writing to listings file:', error);
-    return false;
+  } catch (err) {
+    console.error('Database migration error:', err);
   }
 }
 
 module.exports = {
-  readUsers,
-  writeUsers,
-  readListings,
-  writeListings
+  connectDB,
+  User,
+  Listing
 };

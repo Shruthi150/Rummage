@@ -52,9 +52,9 @@ document.addEventListener('DOMContentLoaded', () => {
       
       showToast('Account created successfully! Welcome to Rummage.', 'success');
 
-      // Redirect to home page
+      // Redirect to details page
       setTimeout(() => {
-        window.location.href = 'home.html';
+        window.location.href = 'details.html';
       }, 500);
     } catch (err) {
       showToast(err.message || 'OTP verification failed.', 'error');

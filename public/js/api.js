@@ -90,3 +90,16 @@ export async function createListing(listingData) {
   });
   return handleResponse(response);
 }
+
+/**
+ * Update user profile details
+ * @param {object} profileData - { username, name, email, phone, address, bio }
+ */
+export async function updateProfile(profileData) {
+  const response = await fetch(`${API_BASE}/api/update-profile`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(profileData)
+  });
+  return handleResponse(response);
+}
