@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rummage - Find your meant to be</title>
+  <meta name="description" content="Rummage through, Find your meant to be (thing) - The fun and cool way to discover pre-loved treasures.">
+  
+  <!-- Google Fonts for Modern Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Theme Setup Script (Runs instantly to avoid layout flash) -->
+  <script type="module" src="js/theme.js"></script>
+  
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Background Decorative Shapes -->
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+
+  <!-- App Wrapper -->
+  <div class="app-container">
+    
+    <!-- Top Navigation Bar -->
+    <header class="main-header">
+      <div class="logo-area" onclick="window.location.href='index.html'" role="button" tabindex="0">
+        <svg class="logo-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          <path d="M11 7a4 4 0 0 0-4 4"></path>
+        </svg>
+        <span class="logo-text">Rummage</span>
+      </div>
+      
+      <!-- Theme Toggle -->
+      <button id="theme-toggle" class="theme-toggle-btn" aria-label="Toggle dark/light theme">
+        <!-- Sun Icon -->
+        <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="5"></circle>
+          <line x1="12" y1="1" x2="12" y2="3"></line>
+          <line x1="12" y1="21" x2="12" y2="23"></line>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+          <line x1="1" y1="12" x2="3" y2="12"></line>
+          <line x1="21" y1="12" x2="23" y2="12"></line>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+        </svg>
+        <!-- Moon Icon -->
+        <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+      </button>
+    </header>
+
+    <!-- Notification Overlay -->
+    <div id="toast-notification" class="toast hidden" role="alert">
+      <span id="toast-message">Notification message</span>
+    </div>
+
+    <!-- Main Content Area -->
+    <main class="main-content flex-column">
+      
+      <!-- HERO LANDING SECTION -->
+      <section class="view-section active">
+        <div class="hero-container">
+          <div class="hero-content">
+            <span class="hero-badge">A Craigslist Alternative, but Cool.</span>
+            <h1 class="hero-title">Rummage</h1>
+            <p class="hero-tagline">Rummage through, Find your meant to be <span class="tagline-highlight">(thing)</span></p>
+          </div>
+          
+          <div class="choice-cards-container">
+            <!-- Login Card Option -->
+            <div class="choice-card" id="card-goto-login" role="button" tabindex="0">
+              <div class="card-icon-wrapper color-cyan">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path>
+                  <polyline points="10 17 15 12 10 7"></polyline>
+                  <line x1="15" y1="12" x2="3" y2="12"></line>
+                </svg>
+              </div>
+              <h3>Already a user?</h3>
+              <p>Sign back in to browse and manage your listings.</p>
+              <span class="card-btn">Login &rarr;</span>
+            </div>
+
+            <!-- Sign Up Card Option -->
+            <div class="choice-card" id="card-goto-signup" role="button" tabindex="0">
+              <div class="card-icon-wrapper color-violet">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="8.5" cy="7" r="4"></circle>
+                  <line x1="20" y1="8" x2="20" y2="14"></line>
+                  <line x1="23" y1="11" x2="17" y2="11"></line>
+                </svg>
+              </div>
+              <h3>New here?</h3>
+              <p>Create a profile to find or list your next favorite thing.</p>
+              <span class="card-btn secondary">Sign Up &rarr;</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- INTERACTIVE DECK SHOWCASE -->
+      <section class="view-section active margin-top-4">
+        <div class="showcase-header">
+          <h2>Rummage Showcase</h2>
+          <p>Click below to preview treasures waiting to be found in Rummage</p>
+        </div>
+
+        <div class="deck-showcase-container">
+          <div id="deck-showcase-card" class="deck-card">
+            <div class="deck-card-main">
+              <div id="deck-item-icon-wrapper" class="deck-icon-container color-violet">
+                <!-- Inline SVG rendered by JS -->
+              </div>
+              <div class="deck-card-info">
+                <span id="deck-item-category" class="item-cat-badge">Category</span>
+                <h3 id="deck-item-name">Polaroid Retro</h3>
+                <div class="deck-meta-grid">
+                  <div>
+                    <span class="meta-label">Est. Price</span>
+                    <span id="deck-item-price" class="meta-value">$0.00</span>
+                  </div>
+                  <div>
+                    <span class="meta-label">Condition</span>
+                    <span id="deck-item-condition" class="meta-value">Good</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <div class="deck-card-desc-area">
+              <p id="deck-item-desc">Item description will appear here...</p>
+              <button id="btn-shuffle-deck" class="shuffle-btn-deck">
+                <span>Rummage through the deck... 🎲</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+      <p>&copy; 2026 Rummage Inc. All rights reserved.</p>
+    </footer>
+
+  </div>
+
+  <!-- Main JavaScript Logic -->
+  <script type="module" src="js/landing.js"></script>
+</body>
+</html>

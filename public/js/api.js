@@ -1,0 +1,79 @@
+const API_BASE = '';
+
+/**
+ * Handles error checking for responses
+ * @param {Response} response 
+ * @returns {Promise<object>} JSON parsed object
+ */
+async function handleResponse(response) {
+  const result = await response.json();
+  if (!response.ok || !result.success) {
+    throw new Error(result.message || 'API request failed');
+  }
+  return result;
+}
+
+/**
+ * Call the Login endpoint
+ * @param {string} username 
+ * @param {string} password 
+ */
+export async function login(username, password) {
+  const response = await fetch(`${API_BASE}/api/login`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ username, password })
+  });
+  return handleResponse(response);
+}
+
+/**
+ * Call the Signup Init endpoint
+ * @param {object} userData - { name, username, phone, email, password }
+ */
+export async function signupInit(userData) {
+  const response = await fetch(`${API_BASE}/api/signup-init`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(userData)
+  });
+  return handleResponse(response);
+}
+
+/**
+ * Call the Signup Verify endpoint
+ * @param {string} signupToken 
+ * @param {string} emailOtp 
+ * @param {string} phoneOtp 
+ */
+export async function signupVerify(signupToken, emailOtp, phoneOtp) {
+  const response = await fetch(`${API_BASE}/api/signup-verify`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ signupToken, emailOtp, phoneOtp })
+  });
+  return handleResponse(response);
+}
+
+/**
+ * Fetch all listings from server
+ */
+export async function getListings() {
+  const response = await fetch(`${API_BASE}/api/listings`, {
+    method: 'GET'
+  });
+  return handleResponse(response);
+}
+
+/**
+ * Send new listing to server
+ * @param {object} listingData 
+ */
+export async function createListing(listingData) {
+  const response = await fetch(`${API_BASE}/api/listings`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(listingData)
+  });
+  return handleResponse(response);
+}
