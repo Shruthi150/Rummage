@@ -99,8 +99,32 @@ function renderSignupOtpTemplate({ name, otp }) {
 </html>`;
 }
 
+const DEFAULT_FROM = 'Rummage <onboarding@resend.dev>';
+
+// Accepts either "email@example.com" or "Name <email@example.com>" formats.
+function resolveFromAddress() {
+  const configured = (process.env.EMAIL_FROM || '').trim();
+  if (!configured) {
+    return DEFAULT_FROM;
+  }
+
+  const plainEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  const namedEmail = /^.+<[^\s@]+@[^\s@]+\.[^\s@]+>$/;
+  if (plainEmail.test(configured) || namedEmail.test(configured)) {
+    return configured;
+  }
+
+  // EMAIL_FROM is set but not a valid address (e.g. just a brand name).
+  // Use it as the display name with the default verified sender so email still sends.
+  console.warn(
+    `EMAIL_FROM ("${configured}") is not a valid email address. Falling back to default sender. ` +
+      'Set EMAIL_FROM to "Name <you@yourdomain.com>" using a domain verified in Resend.'
+  );
+  return `${configured} <onboarding@resend.dev>`;
+}
+
 async function sendSignupOtpEmail(toEmail, otp, displayName = '') {
-  const fromAddress = process.env.EMAIL_FROM || 'Rummage <onboarding@resend.dev>';
+  const fromAddress = resolveFromAddress();
   const html = renderSignupOtpTemplate({ name: displayName, otp });
   const text = `Hi${displayName ? ` ${displayName}` : ''}, your Rummage verification code is ${otp}. It expires in 10 minutes.`;
   const subject = 'Your Rummage verification code';
@@ -128,7 +152,7 @@ async function sendSignupOtpEmail(toEmail, otp, displayName = '') {
   const transport = getMailerTransport();
   if (transport) {
     await transport.sendMail({
-      from: process.env.EMAIL_FROM || process.env.SMTP_USER || fromAddress,
+      from: process.env.SMTP_USER || fromAddress,
       to: toEmail,
       subject,
       text,

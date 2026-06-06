@@ -20,15 +20,21 @@ async function connectDB() {
   }
 
   try {
-    connectPromise = mongoose.connect(MONGODB_URI).then(() => {
-      console.log('MongoDB Connected successfully! 🍃');
-      return mongoose.connection;
-    });
+    connectPromise = mongoose
+      .connect(MONGODB_URI, { serverSelectionTimeoutMS: 10000 })
+      .then((conn) => {
+        console.log('MongoDB Connected successfully!');
+        return conn.connection;
+      })
+      .catch((err) => {
+        // Reset so a later request can retry instead of caching a rejected promise.
+        connectPromise = null;
+        throw err;
+      });
     return await connectPromise;
   } catch (err) {
-    connectPromise = null;
     console.error('MongoDB connection error:', err);
-    process.exit(1);
+    throw err;
   }
 }
 

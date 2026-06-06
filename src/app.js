@@ -27,4 +27,17 @@ app.use('/api', async (req, res, next) => {
 app.use('/api', authRouter);
 app.use('/api/listings', listingsRouter);
 
+// JSON error handler so the frontend always receives parseable responses,
+// even when the database connection or a route handler fails.
+app.use((err, req, res, next) => {
+	console.error('Unhandled API error:', err);
+	if (res.headersSent) {
+		return next(err);
+	}
+	res.status(500).json({
+		success: false,
+		message: 'Something went wrong on the server. Please try again.'
+	});
+});
+
 module.exports = app;
