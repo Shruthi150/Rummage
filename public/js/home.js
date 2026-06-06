@@ -6,6 +6,7 @@ import { initWishlistManager } from './home/wishlist-manager.js';
 import { initModals } from './home/modals.js';
 import { showToast } from './utils.js';
 import { updateProfile, logout, saveThemePreference } from './api.js';
+import { themeReady } from './theme.js';
 
 document.addEventListener('DOMContentLoaded', async () => {
   // 1. Enforce Authentication and Setup Initial State
@@ -48,12 +49,17 @@ document.addEventListener('DOMContentLoaded', async () => {
   initWishlistManager();
   initModals();
 
+  await themeReady;
+
   /* ==========================================================================
      SWIPING THEME SWITCH BINDING
      ========================================================================== */
   if (themeSwipeInput) {
-    const initialTheme = document.documentElement.getAttribute('data-theme') || 'light';
-    themeSwipeInput.checked = (initialTheme === 'dark');
+    const updateThemeToggleFromDocument = () => {
+      themeSwipeInput.checked = document.documentElement.getAttribute('data-theme') === 'dark';
+    };
+
+    updateThemeToggleFromDocument();
 
     themeSwipeInput.addEventListener('change', () => {
       const isChecked = themeSwipeInput.checked;
@@ -64,6 +70,8 @@ document.addEventListener('DOMContentLoaded', async () => {
       
       showToast(`Switched to ${newTheme} mode!`, 'success');
     });
+
+    window.setTimeout(updateThemeToggleFromDocument, 0);
   }
 
   // 4. Populate Profile Screen Details and inputs

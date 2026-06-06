@@ -53,7 +53,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       
       // Redirect to OTP verification page
       setTimeout(() => {
-        window.location.href = 'otp.html';
+        window.location.href = `otp.html?signupToken=${encodeURIComponent(result.signupToken)}`;
       }, 500);
     } catch (err) {
       showToast(err.message || 'Registration failed.', 'error');

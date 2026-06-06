@@ -37,6 +37,10 @@ function setSignupCookie(res, token) {
   appendCookie(res, buildCookie('rummage_signup_token', token, 60 * 10));
 }
 
+function setThemeCookie(res, theme) {
+  appendCookie(res, buildCookie('rummage_theme', theme, 60 * 60 * 24 * 365));
+}
+
 function clearAuthCookies(res) {
   appendCookie(res, buildCookie('rummage_session', '', 0));
   appendCookie(res, buildCookie('rummage_signup_token', '', 0));
@@ -51,6 +55,7 @@ module.exports = {
   parseCookies,
   setSessionCookie,
   setSignupCookie,
+  setThemeCookie,
   clearAuthCookies,
   getCookieValue
 };

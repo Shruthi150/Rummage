@@ -21,6 +21,15 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   // DOM elements
   const otpForm = document.getElementById('form-otp');
+  const signupToken = new URLSearchParams(window.location.search).get('signupToken') || '';
+
+  if (!signupToken) {
+    showToast('No active signup session found. Please sign up again.', 'error');
+    setTimeout(() => {
+      window.location.href = 'signup.html';
+    }, 1500);
+    return;
+  }
 
   // Submit Handler
   otpForm.addEventListener('submit', async (e) => {
@@ -36,7 +45,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     try {
       showToast('Verifying details...', 'info');
-      await signupVerify('', emailOtp, phoneOtp);
+      await signupVerify(signupToken, emailOtp, phoneOtp);
       
       showToast('Account created successfully! Welcome to Rummage.', 'success');
 

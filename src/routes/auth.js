@@ -5,7 +5,7 @@ const bcrypt = require('bcryptjs');
 const User = require('../models/User');
 const Listing = require('../models/Listing');
 const PendingSignup = require('../models/PendingSignup');
-const { setSessionCookie, setSignupCookie, clearAuthCookies, getCookieValue } = require('../utils/session');
+const { setSessionCookie, setSignupCookie, setThemeCookie, clearAuthCookies, getCookieValue } = require('../utils/session');
 const { getCurrentUserFromRequest, buildUserPayload } = require('../utils/current-user');
 
 const router = express.Router();
@@ -184,23 +184,27 @@ router.post('/logout', async (req, res) => {
 router.get('/theme', async (req, res) => {
   const user = await getCurrentUserFromRequest(req);
   if (!user) {
-    return res.json({ success: true, theme: 'light' });
+    const theme = getCookieValue(req, 'rummage_theme') || 'light';
+    return res.json({ success: true, theme });
   }
 
   return res.json({ success: true, theme: user.theme || 'light' });
 });
 
 router.post('/theme', async (req, res) => {
-  const user = await getCurrentUserOrReject(req, res);
-  if (!user) return;
-
   const { theme } = req.body;
   if (theme !== 'light' && theme !== 'dark') {
     return res.status(400).json({ success: false, message: 'Invalid theme value.' });
   }
 
-  user.theme = theme;
-  await user.save();
+  const user = await getCurrentUserFromRequest(req);
+  if (user) {
+    user.theme = theme;
+    await user.save();
+  } else {
+    setThemeCookie(res, theme);
+  }
+
   return res.json({ success: true, theme });
 });
 
