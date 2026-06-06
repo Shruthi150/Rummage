@@ -7,7 +7,10 @@ const UserSchema = new mongoose.Schema({
   email: { type: String, required: true, unique: true },
   password: { type: String, required: true },
   address: { type: String, default: '' },
-  bio: { type: String, default: '' }
+  bio: { type: String, default: '' },
+  theme: { type: String, default: 'light' },
+  wishlist: { type: [Number], default: [] },
+  sessionToken: { type: String, default: null, index: true }
 }, { timestamps: true });
 
 module.exports = mongoose.model('User', UserSchema);

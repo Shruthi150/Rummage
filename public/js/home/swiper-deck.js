@@ -4,6 +4,7 @@ import { matchesCategory } from './search-filter.js';
 import { openDetailModal, openStopSwipingModal } from './modals.js';
 import { switchTab } from './tab-router.js';
 import { renderWishlist } from './wishlist-manager.js';
+import { saveWishlist } from '../api.js';
 
 let swipeCardDeck = null;
 let btnSwipeLeft = null;
@@ -256,7 +257,7 @@ function swipeCardLeft(item) {
 function swipeCardRight(item) {
   if (!state.wishlist.some(w => w.id === item.id)) {
     state.wishlist.push(item);
-    localStorage.setItem(state.WISHLIST_KEY, JSON.stringify(state.wishlist));
+    void saveWishlist(state.wishlist.map(w => w.id)).catch(() => {});
   }
   
   // Refresh wishlist grid content

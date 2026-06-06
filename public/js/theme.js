@@ -1,6 +1,20 @@
+import { getThemePreference, saveThemePreference } from './api.js';
+
 // Sync theme setup to run as early as possible
-const savedTheme = localStorage.getItem('rummage_theme') || 'light';
-document.documentElement.setAttribute('data-theme', savedTheme);
+document.documentElement.setAttribute('data-theme', 'light');
+
+async function syncThemeFromServer() {
+  try {
+    const result = await getThemePreference();
+    if (result && result.theme) {
+      document.documentElement.setAttribute('data-theme', result.theme);
+    }
+  } catch {
+    document.documentElement.setAttribute('data-theme', 'light');
+  }
+}
+
+void syncThemeFromServer();
 
 /**
  * Binds the theme toggle button to switch between light and dark themes
@@ -16,7 +30,7 @@ export function initThemeToggle(buttonId, onToggleCallback) {
     const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
     
     document.documentElement.setAttribute('data-theme', newTheme);
-    localStorage.setItem('rummage_theme', newTheme);
+    void saveThemePreference(newTheme).catch(() => {});
     
     if (onToggleCallback) {
       onToggleCallback(newTheme);

@@ -1,12 +1,33 @@
 const express = require('express');
-const router = express.Router();
+const crypto = require('crypto');
 const bcrypt = require('bcryptjs');
+
 const User = require('../models/User');
+const Listing = require('../models/Listing');
+const PendingSignup = require('../models/PendingSignup');
+const { setSessionCookie, setSignupCookie, clearAuthCookies, getCookieValue } = require('../utils/session');
+const { getCurrentUserFromRequest, buildUserPayload } = require('../utils/current-user');
 
-// Temporary storage for pending signups
-const pendingSignups = new Map();
+const router = express.Router();
 
-// Route: Login
+function createToken() {
+  return crypto.randomBytes(24).toString('hex');
+}
+
+async function getCurrentUserOrReject(req, res) {
+  const user = await getCurrentUserFromRequest(req);
+  if (!user) {
+    res.status(401).json({ success: false, message: 'Not authenticated.' });
+    return null;
+  }
+
+  return user;
+}
+
+async function getWishlistListings(user) {
+  return Listing.find({ id: { $in: user.wishlist || [] } }).sort({ id: -1 });
+}
+
 router.post('/login', async (req, res) => {
   const { username, password } = req.body;
 
@@ -17,28 +38,22 @@ router.post('/login', async (req, res) => {
   try {
     const user = await User.findOne({ username: new RegExp(`^${username}$`, 'i') });
 
-    if (user && await bcrypt.compare(password, user.password)) {
-      return res.json({
-        success: true,
-        user: {
-          name: user.name,
-          username: user.username,
-          email: user.email,
-          phone: user.phone,
-          address: user.address || '',
-          bio: user.bio || ''
-        }
-      });
-    } else {
+    if (!user || !(await bcrypt.compare(password, user.password))) {
       return res.status(401).json({ success: false, message: 'Invalid username or password.' });
     }
-  } catch (err) {
-    console.error('Login error:', err);
+
+    user.sessionToken = createToken();
+    await user.save();
+    setSessionCookie(res, user.sessionToken);
+
+    const wishlist = await getWishlistListings(user);
+    return res.json({ success: true, user: buildUserPayload(user, wishlist) });
+  } catch (error) {
+    console.error('Login error:', error);
     return res.status(500).json({ success: false, message: 'Internal server error.' });
   }
 });
 
-// Route: Signup Init
 router.post('/signup-init', async (req, res) => {
   const { name, username, phone, email, password } = req.body;
 
@@ -47,7 +62,6 @@ router.post('/signup-init', async (req, res) => {
   }
 
   try {
-    // Validate uniqueness
     const usernameExists = await User.findOne({ username: new RegExp(`^${username}$`, 'i') });
     if (usernameExists) {
       return res.status(400).json({ success: false, message: 'Username is already taken.' });
@@ -63,112 +77,153 @@ router.post('/signup-init', async (req, res) => {
       return res.status(400).json({ success: false, message: 'Phone number is already registered.' });
     }
 
-    // Create a temporary signup session
-    const signupToken = 'tok_' + Math.random().toString(36).substr(2, 9) + Date.now();
-    
-    pendingSignups.set(signupToken, {
-      emailOtp: '1234',
-      phoneOtp: '1234',
-      userData: { name, username, phone, email, password }
-    });
+    const signupToken = createToken();
+    await PendingSignup.findOneAndUpdate(
+      { token: signupToken },
+      {
+        token: signupToken,
+        emailOtp: '1234',
+        phoneOtp: '1234',
+        userData: { name, username, phone, email, password },
+        expiresAt: new Date(Date.now() + 10 * 60 * 1000)
+      },
+      { upsert: true, new: true, setDefaultsOnInsert: true }
+    );
 
-    // Automatically clean up this session in 10 minutes
-    setTimeout(() => {
-      pendingSignups.delete(signupToken);
-    }, 10 * 60 * 1000);
+    setSignupCookie(res, signupToken);
 
     return res.json({
       success: true,
       signupToken,
       message: 'Verification OTPs generated and sent to email & phone.'
     });
-  } catch (err) {
-    console.error('Signup init error:', err);
+  } catch (error) {
+    console.error('Signup init error:', error);
     return res.status(500).json({ success: false, message: 'Internal server error.' });
   }
 });
 
-// Route: Signup Verify & Create Account
 router.post('/signup-verify', async (req, res) => {
-  const { signupToken, emailOtp, phoneOtp } = req.body;
+  const { emailOtp, phoneOtp } = req.body;
+  const signupToken = req.body.signupToken || getCookieValue(req, 'rummage_signup_token');
 
   if (!signupToken || !emailOtp || !phoneOtp) {
     return res.status(400).json({ success: false, message: 'Verification details and OTPs are required.' });
   }
 
-  const session = pendingSignups.get(signupToken);
+  const session = await PendingSignup.findOne({ token: signupToken });
   if (!session) {
     return res.status(400).json({ success: false, message: 'Signup session expired or invalid. Please sign up again.' });
   }
 
-  // Verify the OTPs match the session values
-  if (emailOtp === session.emailOtp && phoneOtp === session.phoneOtp) {
-    try {
-      // Double check constraints just in case
-      const usernameExists = await User.findOne({ username: new RegExp(`^${session.userData.username}$`, 'i') });
-      if (usernameExists) {
-        pendingSignups.delete(signupToken);
-        return res.status(400).json({ success: false, message: 'Username was taken while verifying.' });
-      }
-
-      // Hash password before saving
-      const hashedPassword = await bcrypt.hash(session.userData.password, 10);
-
-      const newUser = new User({
-        name: session.userData.name,
-        username: session.userData.username,
-        phone: session.userData.phone,
-        email: session.userData.email,
-        password: hashedPassword,
-        address: '',
-        bio: ''
-      });
-
-      await newUser.save();
-      pendingSignups.delete(signupToken);
-
-      return res.json({
-        success: true,
-        user: {
-          name: newUser.name,
-          username: newUser.username,
-          email: newUser.email,
-          phone: newUser.phone,
-          address: newUser.address,
-          bio: newUser.bio
-        }
-      });
-    } catch (err) {
-      console.error('Signup verify error:', err);
-      return res.status(500).json({ success: false, message: 'Failed to create user account.' });
-    }
-  } else {
+  if (emailOtp !== session.emailOtp || phoneOtp !== session.phoneOtp) {
     let errorMsg = 'Incorrect verification codes. Please try again.';
     if (emailOtp !== session.emailOtp && phoneOtp === session.phoneOtp) {
       errorMsg = 'Incorrect email OTP code.';
     } else if (emailOtp === session.emailOtp && phoneOtp !== session.phoneOtp) {
       errorMsg = 'Incorrect phone OTP code.';
     }
+
     return res.status(400).json({ success: false, message: errorMsg });
-  }
-});
-
-// Route: Update User Profile
-router.post('/update-profile', async (req, res) => {
-  const { currentUsername, username, name, email, phone, address, bio } = req.body;
-
-  if (!currentUsername) {
-    return res.status(400).json({ success: false, message: 'Current username is required.' });
   }
 
   try {
-    const user = await User.findOne({ username: new RegExp(`^${currentUsername}$`, 'i') });
-    if (!user) {
-      return res.status(404).json({ success: false, message: 'User not found.' });
+    const usernameExists = await User.findOne({ username: new RegExp(`^${session.userData.username}$`, 'i') });
+    if (usernameExists) {
+      await PendingSignup.deleteOne({ token: signupToken });
+      return res.status(400).json({ success: false, message: 'Username was taken while verifying.' });
     }
 
-    // Uniqueness checks if they are being updated
-    if (username && username.toLowerCase() !== currentUsername.toLowerCase()) {
+    const hashedPassword = await bcrypt.hash(session.userData.password, 10);
+    const newUser = new User({
+      name: session.userData.name,
+      username: session.userData.username,
+      phone: session.userData.phone,
+      email: session.userData.email,
+      password: hashedPassword,
+      address: '',
+      bio: '',
+      theme: 'light',
+      wishlist: []
+    });
+
+    newUser.sessionToken = createToken();
+    await newUser.save();
+    await PendingSignup.deleteOne({ token: signupToken });
+    clearAuthCookies(res);
+    setSessionCookie(res, newUser.sessionToken);
+
+    return res.json({ success: true, user: buildUserPayload(newUser, []) });
+  } catch (error) {
+    console.error('Signup verify error:', error);
+    return res.status(500).json({ success: false, message: 'Failed to create user account.' });
+  }
+});
+
+router.get('/me', async (req, res) => {
+  const user = await getCurrentUserFromRequest(req);
+  if (!user) {
+    return res.status(401).json({ success: false, message: 'Not authenticated.' });
+  }
+
+  const wishlist = await getWishlistListings(user);
+  return res.json({ success: true, user: buildUserPayload(user, wishlist) });
+});
+
+router.post('/logout', async (req, res) => {
+  const user = await getCurrentUserFromRequest(req);
+  if (user) {
+    user.sessionToken = null;
+    await user.save();
+  }
+
+  clearAuthCookies(res);
+  return res.json({ success: true });
+});
+
+router.get('/theme', async (req, res) => {
+  const user = await getCurrentUserFromRequest(req);
+  if (!user) {
+    return res.json({ success: true, theme: 'light' });
+  }
+
+  return res.json({ success: true, theme: user.theme || 'light' });
+});
+
+router.post('/theme', async (req, res) => {
+  const user = await getCurrentUserOrReject(req, res);
+  if (!user) return;
+
+  const { theme } = req.body;
+  if (theme !== 'light' && theme !== 'dark') {
+    return res.status(400).json({ success: false, message: 'Invalid theme value.' });
+  }
+
+  user.theme = theme;
+  await user.save();
+  return res.json({ success: true, theme });
+});
+
+router.get('/wishlist', async (req, res) => {
+  const user = await getCurrentUserOrReject(req, res);
+  if (!user) return;
+
+  const wishlist = await getWishlistListings(user);
+  return res.json({ success: true, wishlist });
+});
+
+router.post('/update-profile', async (req, res) => {
+  const user = await getCurrentUserOrReject(req, res);
+  if (!user) return;
+
+  const { username, name, email, phone, address, bio } = req.body;
+
+  if (!user.username) {
+    return res.status(400).json({ success: false, message: 'Current user is unavailable.' });
+  }
+
+  try {
+    if (username && username.toLowerCase() !== user.username.toLowerCase()) {
       const usernameExists = await User.findOne({ username: new RegExp(`^${username}$`, 'i') });
       if (usernameExists) {
         return res.status(400).json({ success: false, message: 'Username is already taken.' });
@@ -189,7 +244,6 @@ router.post('/update-profile', async (req, res) => {
       }
     }
 
-    // Update fields
     if (name) user.name = name;
     if (username) user.username = username;
     if (email) user.email = email;
@@ -199,21 +253,28 @@ router.post('/update-profile', async (req, res) => {
 
     await user.save();
 
-    return res.json({
-      success: true,
-      user: {
-        name: user.name,
-        username: user.username,
-        email: user.email,
-        phone: user.phone,
-        address: user.address,
-        bio: user.bio
-      }
-    });
-  } catch (err) {
-    console.error('Update profile error:', err);
+    const wishlist = await getWishlistListings(user);
+    return res.json({ success: true, user: buildUserPayload(user, wishlist) });
+  } catch (error) {
+    console.error('Update profile error:', error);
     return res.status(500).json({ success: false, message: 'Failed to update profile.' });
   }
+});
+
+router.post('/wishlist', async (req, res) => {
+  const user = await getCurrentUserOrReject(req, res);
+  if (!user) return;
+
+  const { wishlistIds } = req.body;
+  if (!Array.isArray(wishlistIds)) {
+    return res.status(400).json({ success: false, message: 'wishlistIds must be an array.' });
+  }
+
+  user.wishlist = wishlistIds.map(id => Number(id)).filter(id => Number.isFinite(id));
+  await user.save();
+
+  const wishlist = await getWishlistListings(user);
+  return res.json({ success: true, wishlist });
 });
 
 module.exports = router;

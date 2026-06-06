@@ -2,6 +2,7 @@ import { state } from './state.js';
 import { showToast } from '../utils.js';
 import { renderListingsGrid } from './search-filter.js';
 import { initializeSwiperDeck } from './swiper-deck.js';
+import { saveWishlist } from '../api.js';
 
 let wishlistGrid = null;
 let wishlistCategoryFilter = null;
@@ -21,7 +22,7 @@ export function initWishlistManager() {
 }
 
 /**
- * Removes an item from the user's wishlist and syncs back to local storage
+ * Removes an item from the user's wishlist and syncs back to MongoDB
  * @param {number} itemId 
  */
 export function removeFromWishlist(itemId) {
@@ -29,7 +30,7 @@ export function removeFromWishlist(itemId) {
   state.wishlist = state.wishlist.filter(w => w.id !== itemId);
   
   if (state.wishlist.length !== originalLength) {
-    localStorage.setItem(state.WISHLIST_KEY, JSON.stringify(state.wishlist));
+    void saveWishlist(state.wishlist.map(item => item.id)).catch(() => {});
     showToast('Removed from Wishlist!', 'info');
     
     // Refresh Wish List panel grid
@@ -53,7 +54,7 @@ export function removeFromWishlist(itemId) {
         btnDetailAddWishlist.onclick = () => {
           if (!state.wishlist.some(w => w.id === match.id)) {
             state.wishlist.push(match);
-            localStorage.setItem(state.WISHLIST_KEY, JSON.stringify(state.wishlist));
+            void saveWishlist(state.wishlist.map(item => item.id)).catch(() => {});
             showToast('Added to Wishlist!', 'success');
             
             btnDetailAddWishlist.textContent = "Remove from Wishlist 💔";

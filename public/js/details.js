@@ -1,14 +1,22 @@
 import { initThemeToggle } from './theme.js';
 import { updateProfile } from './api.js';
-import { showToast, getCurrentUser, setCurrentUser } from './utils.js';
+import { showToast } from './utils.js';
+import { getCurrentUser } from './api.js';
 
-document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener('DOMContentLoaded', async () => {
   // Theme setup
   initThemeToggle('theme-toggle', (newTheme) => {
     showToast(`Theme changed to ${newTheme}!`, 'success');
   });
 
-  const user = getCurrentUser();
+  let session;
+  try {
+    session = await getCurrentUser();
+  } catch {
+    session = null;
+  }
+
+  const user = session ? session.user : null;
   if (!user) {
     window.location.replace('login.html');
     return;
@@ -41,7 +49,6 @@ document.addEventListener('DOMContentLoaded', () => {
         bio
       });
 
-      setCurrentUser(result.user);
       showToast('Profile updated successfully!', 'success');
 
       // Redirect to home

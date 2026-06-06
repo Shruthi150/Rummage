@@ -32,43 +32,6 @@ export function showToast(message, type = 'info') {
 }
 
 /**
- * Get the currently logged-in user from LocalStorage
- * @returns {object|null}
- */
-export function getCurrentUser() {
-  try {
-    return JSON.parse(localStorage.getItem('rummage_user') || 'null');
-  } catch (err) {
-    console.error('Failed to parse current user:', err);
-    return null;
-  }
-}
-
-/**
- * Set the currently logged-in user to LocalStorage
- * @param {object|null} user 
- */
-export function setCurrentUser(user) {
-  if (user) {
-    localStorage.setItem('rummage_user', JSON.stringify(user));
-  } else {
-    localStorage.removeItem('rummage_user');
-  }
-}
-
-/**
- * Log out and return to the home landing page
- */
-export function logout() {
-  setCurrentUser(null);
-  sessionStorage.clear();
-  showToast('Successfully logged out.', 'success');
-  setTimeout(() => {
-    window.location.href = 'index.html';
-  }, 500);
-}
-
-/**
  * Initializes password visibility toggles on forms
  */
 export function initPasswordToggles() {

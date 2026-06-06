@@ -1,28 +1,22 @@
 import { initThemeToggle } from './theme.js';
 import { signupVerify } from './api.js';
-import { showToast, setCurrentUser } from './utils.js';
+import { showToast } from './utils.js';
+import { getCurrentUser } from './api.js';
 
-document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener('DOMContentLoaded', async () => {
   // Theme setup
   initThemeToggle('theme-toggle', (newTheme) => {
     showToast(`Theme changed to ${newTheme}!`, 'success');
   });
 
-  // Redirect if already logged in
-  const currentUser = localStorage.getItem('rummage_user');
-  if (currentUser) {
-    window.location.href = 'home.html';
-    return;
-  }
-
-  // Load signup session token
-  const signupToken = sessionStorage.getItem('rummage_signup_token');
-  if (!signupToken) {
-    showToast('No active signup session found. Please sign up first.', 'error');
-    setTimeout(() => {
-      window.location.href = 'signup.html';
-    }, 1500);
-    return;
+  try {
+    const session = await getCurrentUser();
+    if (session.user) {
+      window.location.href = 'home.html';
+      return;
+    }
+  } catch {
+    // Not logged in.
   }
 
   // DOM elements
@@ -42,13 +36,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     try {
       showToast('Verifying details...', 'info');
-      const result = await signupVerify(signupToken, emailOtp, phoneOtp);
-
-      // Save user session
-      setCurrentUser(result.user);
-      
-      // Clean up signup token
-      sessionStorage.removeItem('rummage_signup_token');
+      await signupVerify('', emailOtp, phoneOtp);
       
       showToast('Account created successfully! Welcome to Rummage.', 'success');
 

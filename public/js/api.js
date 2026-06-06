@@ -1,5 +1,15 @@
 const API_BASE = '';
 
+async function request(url, options = {}) {
+  return fetch(url, {
+    credentials: 'same-origin',
+    ...options,
+    headers: {
+      ...(options.headers || {})
+    }
+  });
+}
+
 /**
  * Handles error checking for responses
  * @param {Response} response 
@@ -32,7 +42,7 @@ async function safeFetch(url, options) {
  * @param {string} password 
  */
 export async function login(username, password) {
-  const response = await fetch(`${API_BASE}/api/login`, {
+  const response = await request(`${API_BASE}/api/login`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ username, password })
@@ -45,7 +55,7 @@ export async function login(username, password) {
  * @param {object} userData - { name, username, phone, email, password }
  */
 export async function signupInit(userData) {
-  const response = await fetch(`${API_BASE}/api/signup-init`, {
+  const response = await request(`${API_BASE}/api/signup-init`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(userData)
@@ -60,7 +70,7 @@ export async function signupInit(userData) {
  * @param {string} phoneOtp 
  */
 export async function signupVerify(signupToken, emailOtp, phoneOtp) {
-  const response = await fetch(`${API_BASE}/api/signup-verify`, {
+  const response = await request(`${API_BASE}/api/signup-verify`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ signupToken, emailOtp, phoneOtp })
@@ -72,7 +82,7 @@ export async function signupVerify(signupToken, emailOtp, phoneOtp) {
  * Fetch all listings from server
  */
 export async function getListings() {
-  const response = await safeFetch(`${API_BASE}/api/listings`, {
+  const response = await request(`${API_BASE}/api/listings`, {
     method: 'GET'
   });
   return handleResponse(response);
@@ -83,7 +93,7 @@ export async function getListings() {
  * @param {object} listingData 
  */
 export async function createListing(listingData) {
-  const response = await safeFetch(`${API_BASE}/api/listings`, {
+  const response = await request(`${API_BASE}/api/listings`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(listingData)
@@ -96,10 +106,48 @@ export async function createListing(listingData) {
  * @param {object} profileData - { username, name, email, phone, address, bio }
  */
 export async function updateProfile(profileData) {
-  const response = await fetch(`${API_BASE}/api/update-profile`, {
+  const response = await request(`${API_BASE}/api/update-profile`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(profileData)
+  });
+  return handleResponse(response);
+}
+
+export async function getCurrentUser() {
+  const response = await request(`${API_BASE}/api/me`, { method: 'GET' });
+  return handleResponse(response);
+}
+
+export async function logout() {
+  const response = await request(`${API_BASE}/api/logout`, { method: 'POST' });
+  return handleResponse(response);
+}
+
+export async function getThemePreference() {
+  const response = await request(`${API_BASE}/api/theme`, { method: 'GET' });
+  return handleResponse(response);
+}
+
+export async function saveThemePreference(theme) {
+  const response = await request(`${API_BASE}/api/theme`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ theme })
+  });
+  return handleResponse(response);
+}
+
+export async function getWishlist() {
+  const response = await request(`${API_BASE}/api/wishlist`, { method: 'GET' });
+  return handleResponse(response);
+}
+
+export async function saveWishlist(wishlistIds) {
+  const response = await request(`${API_BASE}/api/wishlist`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ wishlistIds })
   });
   return handleResponse(response);
 }

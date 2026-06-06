@@ -3,6 +3,7 @@ const cors = require('cors');
 const path = require('path');
 const authRouter = require('./routes/auth');
 const listingsRouter = require('./routes/listings');
+const { connectDB } = require('./utils/db');
 
 const app = express();
 
@@ -12,6 +13,15 @@ app.use(express.json());
 
 // Serve static frontend files
 app.use(express.static(path.join(__dirname, '..', 'public')));
+
+app.use('/api', async (req, res, next) => {
+	try {
+		await connectDB();
+		next();
+	} catch (error) {
+		next(error);
+	}
+});
 
 // Mount routers
 app.use('/api', authRouter);

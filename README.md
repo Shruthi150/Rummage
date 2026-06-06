@@ -25,8 +25,8 @@
    - **My Profile Tab:** Details display with log-out actions.
 5. **Interactive Theme Swipe Toggle:**
    - Header features a custom sliding theme switch to glide between light and dark modes smoothly.
-6. **Robust Mock Database:**
-   - Seeded with **30 mock users** and **120 listing items** spread across 10 categories to test the swiping mechanics.
+6. **MongoDB-backed Data Layer:**
+   - Users, listings, sessions, themes, and wishlists are persisted in MongoDB.
 
 ---
 
@@ -47,8 +47,14 @@ Install the required Express and CORS backend packages:
 npm install
 ```
 
-### 3. Launch Development Server
-Start the local server:
+### 3. Configure MongoDB
+Create a `.env` file in the project root and add your MongoDB connection string:
+```bash
+MONGODB_URI=your_mongodb_connection_string
+```
+
+### 4. Launch Development Server
+Start the server:
 ```bash
 npm run dev
 ```
@@ -57,11 +63,29 @@ You should see:
 Rummage server running on port 3000
 ```
 
-### 4. Open in Browser
+### 5. Open in Browser
 Visit the app at:
 ```text
 http://localhost:3000
 ```
+
+The app now uses MongoDB for users, listings, sign-in sessions, themes, and wishlists. Browser local storage is no longer part of the runtime data flow.
+
+## Vercel Deployment
+
+The repository is configured for Vercel with the serverless entry point in [api/index.js](api/index.js) and routing rules in [vercel.json](vercel.json).
+
+### 1. Add Environment Variables
+In your Vercel project settings, add:
+```bash
+MONGODB_URI=your_mongodb_connection_string
+```
+
+### 2. Deploy
+Import this repository into Vercel and deploy with the default settings.
+
+### 3. Open the Live Site
+Vercel will serve the static frontend from `public/` and route `/api/*` requests to the Express backend.
 
 ---
 
@@ -75,3 +99,12 @@ To test registration and OTP verification:
 1. Click **Sign Up** on the landing page.
 2. Fill out all input fields and submit.
 3. On the OTP verification screen, input `1234` for both the Email OTP and Phone OTP fields to create your account!
+
+---
+
+## Notes for Deployment
+
+- Keep `.env` out of Git. The repository is already configured to ignore it.
+- `node_modules/` is ignored, so only source files and deployment config are tracked.
+- The frontend stores no app data in `localStorage`; login state, theme, and wishlist data are all read from or written to MongoDB through the API.
+- The repo no longer depends on local JSON seed files at runtime.

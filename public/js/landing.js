@@ -1,5 +1,6 @@
 import { initThemeToggle } from './theme.js';
 import { showToast } from './utils.js';
+import { getCurrentUser } from './api.js';
 
 // Pre-loved Item Deck Seed Data
 const showcaseDeck = [
@@ -79,17 +80,20 @@ const showcaseDeck = [
   }
 ];
 
-document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener('DOMContentLoaded', async () => {
   // Initialize light/dark mode buttons
   initThemeToggle('theme-toggle', (newTheme) => {
     showToast(`Theme changed to ${newTheme}!`, 'success');
   });
 
-  // Check if user is already logged in, redirect to home directly
-  const currentUser = localStorage.getItem('rummage_user');
-  if (currentUser) {
-    window.location.href = 'home.html';
-    return;
+  try {
+    const session = await getCurrentUser();
+    if (session.user) {
+      window.location.href = 'home.html';
+      return;
+    }
+  } catch {
+    // Not logged in.
   }
 
   // DOM elements

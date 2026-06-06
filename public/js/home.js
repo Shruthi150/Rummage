@@ -4,12 +4,12 @@ import { initSearchFilter, loadListingsFromServer } from './home/search-filter.j
 import { initSwiperDeckControls } from './home/swiper-deck.js';
 import { initWishlistManager } from './home/wishlist-manager.js';
 import { initModals } from './home/modals.js';
-import { logout, showToast } from './utils.js';
-import { updateProfile } from './api.js';
+import { showToast } from './utils.js';
+import { updateProfile, logout, saveThemePreference } from './api.js';
 
 document.addEventListener('DOMContentLoaded', async () => {
   // 1. Enforce Authentication and Setup Initial State
-  initState();
+  await initState();
   
   if (!state.user) {
     window.location.replace('index.html');
@@ -60,7 +60,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       const newTheme = isChecked ? 'dark' : 'light';
       
       document.documentElement.setAttribute('data-theme', newTheme);
-      localStorage.setItem('rummage_theme', newTheme);
+      void saveThemePreference(newTheme).catch(() => {});
       
       showToast(`Switched to ${newTheme} mode!`, 'success');
     });
@@ -120,9 +120,8 @@ document.addEventListener('DOMContentLoaded', async () => {
           bio
         });
 
-        // Update local state and storage
+        // Update local state
         state.user = result.user;
-        localStorage.setItem('rummage_user', JSON.stringify(result.user));
         
         // Re-populate and display success
         populateProfileForm();
@@ -145,7 +144,13 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   // 6. General Controls Click Listeners
   if (btnLogout) {
-    btnLogout.addEventListener('click', () => logout());
+    btnLogout.addEventListener('click', async () => {
+      try {
+        await logout();
+      } finally {
+        window.location.href = 'index.html';
+      }
+    });
   }
   
   const logoHomeLink = document.getElementById('logo-home-link');

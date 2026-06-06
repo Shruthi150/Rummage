@@ -1,4 +1,4 @@
-import { getCurrentUser } from '../utils.js';
+import { getCurrentUser } from '../api.js';
 
 export const listingIcons = [
   `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="1"/><path d="M17 7l-3.5 6.5"/></svg>`,
@@ -14,7 +14,6 @@ export const state = {
   listingsLoading: false,
   listingsLoadError: '',
   wishlist: [],
-  WISHLIST_KEY: '',
   searchFilter: '',
   categoryFilter: null,
   swipeCategoryFilter: 'All',
@@ -24,12 +23,15 @@ export const state = {
 };
 
 /**
- * Initializes the user profile and pulls the correct wishlist from localStorage
+ * Initializes the user profile and pulls the correct wishlist from MongoDB
  */
-export function initState() {
-  state.user = getCurrentUser();
-  if (state.user) {
-    state.WISHLIST_KEY = `rummage_wishlist_${state.user.username}`;
-    state.wishlist = JSON.parse(localStorage.getItem(state.WISHLIST_KEY) || '[]');
+export async function initState() {
+  try {
+    const sessionResult = await getCurrentUser();
+    state.user = sessionResult.user;
+    state.wishlist = sessionResult.user.wishlist || [];
+  } catch {
+    state.user = null;
+    state.wishlist = [];
   }
 }

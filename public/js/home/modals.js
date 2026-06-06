@@ -5,6 +5,7 @@ import { renderFeedListings, renderMyListings } from './search-filter.js';
 import { initializeSwiperDeck } from './swiper-deck.js';
 import { removeFromWishlist, renderWishlist } from './wishlist-manager.js';
 import { switchTab } from './tab-router.js';
+import { saveWishlist } from '../api.js';
 
 let listModal = null;
 let btnCloseListModal = null;
@@ -221,7 +222,7 @@ function bindDetailAddWishlistAction(item) {
   btnDetailAddWishlist.onclick = () => {
     if (!state.wishlist.some(w => w.id === item.id)) {
       state.wishlist.push(item);
-      localStorage.setItem(state.WISHLIST_KEY, JSON.stringify(state.wishlist));
+      void saveWishlist(state.wishlist.map(w => w.id)).catch(() => {});
       showToast('Added to Wishlist!', 'success');
       
       btnDetailAddWishlist.textContent = "Remove from Wishlist 💔";

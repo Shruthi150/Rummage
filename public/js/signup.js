@@ -1,18 +1,22 @@
 import { initThemeToggle } from './theme.js';
 import { signupInit } from './api.js';
 import { showToast, initPasswordToggles } from './utils.js';
+import { getCurrentUser } from './api.js';
 
-document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener('DOMContentLoaded', async () => {
   // Theme setup
   initThemeToggle('theme-toggle', (newTheme) => {
     showToast(`Theme changed to ${newTheme}!`, 'success');
   });
 
-  // Redirect to home if already logged in
-  const currentUser = localStorage.getItem('rummage_user');
-  if (currentUser) {
-    window.location.href = 'home.html';
-    return;
+  try {
+    const session = await getCurrentUser();
+    if (session.user) {
+      window.location.href = 'home.html';
+      return;
+    }
+  } catch {
+    // Not logged in.
   }
 
   // Bind password eye toggle logic
@@ -44,9 +48,6 @@ document.addEventListener('DOMContentLoaded', () => {
     try {
       showToast('Initializing verification...', 'info');
       const result = await signupInit({ name, username, phone, email, password });
-      
-      // Store session token temporarily
-      sessionStorage.setItem('rummage_signup_token', result.signupToken);
       
       showToast('OTPs generated! Let\'s verify your details.', 'success');
       

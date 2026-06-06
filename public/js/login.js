@@ -1,18 +1,22 @@
 import { initThemeToggle } from './theme.js';
 import { login } from './api.js';
-import { showToast, setCurrentUser, initPasswordToggles } from './utils.js';
+import { showToast, initPasswordToggles } from './utils.js';
+import { getCurrentUser } from './api.js';
 
-document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener('DOMContentLoaded', async () => {
   // Theme setup
   initThemeToggle('theme-toggle', (newTheme) => {
     showToast(`Theme changed to ${newTheme}!`, 'success');
   });
 
-  // Check if user is already logged in, redirect to home directly
-  const currentUser = localStorage.getItem('rummage_user');
-  if (currentUser) {
-    window.location.href = 'home.html';
-    return;
+  try {
+    const session = await getCurrentUser();
+    if (session.user) {
+      window.location.href = 'home.html';
+      return;
+    }
+  } catch {
+    // Not logged in.
   }
 
   // Bind password eye toggle logic
@@ -41,7 +45,6 @@ document.addEventListener('DOMContentLoaded', () => {
       showToast('Logging in...', 'info');
       const result = await login(username, password);
       
-      setCurrentUser(result.user);
       showToast(`Welcome back, ${result.user.name}!`, 'success');
       
       // Redirect to homepage
