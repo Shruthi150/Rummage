@@ -87,7 +87,7 @@ router.post('/signup-init', async (req, res) => {
         userData: { name, username, phone, email, password },
         expiresAt: new Date(Date.now() + 10 * 60 * 1000)
       },
-      { upsert: true, new: true, setDefaultsOnInsert: true }
+      { upsert: true, returnDocument: 'after', setDefaultsOnInsert: true }
     );
 
     setSignupCookie(res, signupToken);
@@ -248,17 +248,19 @@ router.post('/update-profile', async (req, res) => {
       }
     }
 
-    if (name) user.name = name;
-    if (username) user.username = username;
-    if (email) user.email = email;
-    if (phone) user.phone = phone;
-    if (address !== undefined) user.address = address;
-    if (bio !== undefined) user.bio = bio;
+    const updatePayload = {};
+    if (name) updatePayload.name = name;
+    if (username) updatePayload.username = username;
+    if (email) updatePayload.email = email;
+    if (phone) updatePayload.phone = phone;
+    if (address !== undefined) updatePayload.address = address;
+    if (bio !== undefined) updatePayload.bio = bio;
 
-    await user.save();
+    await User.updateOne({ _id: user._id }, { $set: updatePayload });
 
-    const wishlist = await getWishlistListings(user);
-    return res.json({ success: true, user: buildUserPayload(user, wishlist) });
+    const refreshedUser = await User.findById(user._id);
+    const wishlist = await getWishlistListings(refreshedUser);
+    return res.json({ success: true, user: buildUserPayload(refreshedUser, wishlist) });
   } catch (error) {
     console.error('Update profile error:', error);
     return res.status(500).json({ success: false, message: 'Failed to update profile.' });
@@ -274,10 +276,11 @@ router.post('/wishlist', async (req, res) => {
     return res.status(400).json({ success: false, message: 'wishlistIds must be an array.' });
   }
 
-  user.wishlist = wishlistIds.map(id => Number(id)).filter(id => Number.isFinite(id));
-  await user.save();
+  const normalizedWishlistIds = wishlistIds.map(id => Number(id)).filter(id => Number.isFinite(id));
+  await User.updateOne({ _id: user._id }, { $set: { wishlist: normalizedWishlistIds } });
 
-  const wishlist = await getWishlistListings(user);
+  const refreshedUser = await User.findById(user._id);
+  const wishlist = await getWishlistListings(refreshedUser);
   return res.json({ success: true, wishlist });
 });
 
