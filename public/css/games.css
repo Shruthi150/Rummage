@@ -1,0 +1,43 @@
+/* Rummage - Games Stylesheet */
+
+/* Mobile D-Pad Grid */
+.mobile-dpad {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  max-width: 220px;
+  margin: 1.5rem auto;
+}
+
+/* Base styling for D-Pad buttons */
+.dpad-btn {
+  background: var(--accent-yellow);
+  border: 3px solid var(--text-primary);
+  box-shadow: 4px 4px 0 var(--text-primary);
+  border-radius: 12px;
+  padding: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: #1a1a2e; /* Hardcoded dark for contrast against yellow */
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+.dpad-btn svg {
+  width: 28px;
+  height: 28px;
+}
+
+/* Active/Press state for tactile feedback */
+.dpad-btn:active {
+  transform: translate(4px, 4px);
+  box-shadow: 0 0 0 var(--text-primary);
+}
+
+/* Hide the D-pad on larger screens (desktop) */
+@media (min-width: 768px) {
+  .mobile-dpad {
+    display: none !important;
+  }
+}

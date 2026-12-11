@@ -1,0 +1,3 @@
+Okay, this is a crude documentation talking about the process of how I got to this app. 
+
+The first step included, reading the document, it was vague. That was good, I could brainstorm and come up with ideas. I looked at craig's list. Realised it looked boring, so I decided on a fun retro arcade aesthetic. The next logical step would be to design the website on figma. But I neither had the time nor the energy, so I opened up my iPad, made crude rough drawings of how I wanted the site to be. Used antigravity, gave it my reference drawings, asked it to come up with the basic signup pages etc. Improved the css, repeat. Till the site was done as much as possible.

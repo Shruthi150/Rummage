@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rummage - OTP Verification</title>
+  <meta name="description" content="Verify your contact details.">
+  
+  <!-- Google Fonts for Modern Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bungee&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+  
+  <!-- Theme Setup Script -->
+  <script type="module" src="js/theme.js"></script>
+  
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Background Decorative Shapes -->
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+
+  <!-- App Wrapper -->
+  <div class="app-container">
+    
+    <!-- Top Navigation Bar -->
+    <header class="main-header">
+      <div class="logo-area" onclick="window.location.href='index.html'" role="button" tabindex="0">
+        <svg class="logo-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          <path d="M11 7a4 4 0 0 0-4 4"></path>
+        </svg>
+        <span class="logo-text">Rummage</span>
+      </div>
+      
+      <!-- Theme Toggle -->
+      <button id="theme-toggle" class="theme-toggle-btn" aria-label="Toggle dark/light theme">
+        <!-- Sun Icon -->
+        <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="5"></circle>
+          <line x1="12" y1="1" x2="12" y2="3"></line>
+          <line x1="12" y1="21" x2="12" y2="23"></line>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+          <line x1="1" y1="12" x2="3" y2="12"></line>
+          <line x1="21" y1="12" x2="23" y2="12"></line>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+        </svg>
+        <!-- Moon Icon -->
+        <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+      </button>
+    </header>
+
+    <!-- Notification Overlay -->
+    <div id="toast-notification" class="toast hidden" role="alert">
+      <span id="toast-message">Notification message</span>
+    </div>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      
+      <section class="view-section active">
+        <div class="form-container">
+          <div class="form-header">
+            <h2>Check Your Email</h2>
+            <p>We sent a 6-digit verification code to the email address you used for signup.</p>
+          </div>
+
+          <form id="form-otp" novalidate>
+            <div class="form-group">
+              <label for="otp-email">Email Verification Code</label>
+              <div class="input-wrapper otp-wrapper">
+                <input type="text" id="otp-email" name="emailOtp" placeholder="Enter Email OTP" maxlength="6" required autocomplete="off">
+                <span class="input-badge email-badge">Email OTP</span>
+              </div>
+              <small class="help-text">Enter the code from your email to continue.</small>
+            </div>
+
+            <button type="submit" id="btn-otp-submit" class="submit-btn success-color">
+              <span>Verify & Create Account</span>
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </button>
+          </form>
+
+          <div class="form-footer">
+            <button type="button" id="btn-otp-resend" class="text-link accent-text">Resend verification code</button>
+            <span class="footer-divider">•</span>
+            <button type="button" id="btn-otp-cancel" class="text-link danger-text" onclick="window.location.href='signup.html'">&larr; Back to sign up</button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+      <p>&copy; 2026 Rummage Inc. All rights reserved.</p>
+    </footer>
+
+  </div>
+
+  <!-- Script logic -->
+  <script type="module" src="js/otp.js"></script>
+</body>
+</html>

@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rummage - Tell Us More</title>
+  <meta name="description" content="Tell us more about yourself to customize your Rummage experience.">
+  
+  <!-- Google Fonts for Modern Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bungee&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+  
+  <!-- Theme Setup Script -->
+  <script type="module" src="js/theme.js"></script>
+  
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Background Decorative Shapes -->
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+
+  <!-- App Wrapper -->
+  <div class="app-container">
+    
+    <!-- Top Navigation Bar -->
+    <header class="main-header">
+      <div class="logo-area" onclick="window.location.href='index.html'" role="button" tabindex="0">
+        <svg class="logo-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          <path d="M11 7a4 4 0 0 0-4 4"></path>
+        </svg>
+        <span class="logo-text">Rummage</span>
+      </div>
+      
+      <!-- Theme Toggle -->
+      <button id="theme-toggle" class="theme-toggle-btn" aria-label="Toggle dark/light theme">
+        <!-- Sun Icon -->
+        <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="5"></circle>
+          <line x1="12" y1="1" x2="12" y2="3"></line>
+          <line x1="12" y1="21" x2="12" y2="23"></line>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+          <line x1="1" y1="12" x2="3" y2="12"></line>
+          <line x1="21" y1="12" x2="23" y2="12"></line>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+        </svg>
+        <!-- Moon Icon -->
+        <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+      </button>
+    </header>
+
+    <!-- Notification Overlay -->
+    <div id="toast-notification" class="toast hidden" role="alert">
+      <span id="toast-message">Notification message</span>
+    </div>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      
+      <section class="view-section active">
+        <div class="form-container">
+          <div class="form-header">
+            <h2>Almost Done! 🎉</h2>
+            <p>Tell us a bit more about you to personalize your trades.</p>
+          </div>
+
+          <form id="form-details" novalidate>
+            <div class="form-group">
+              <label for="details-street">Street Address</label>
+              <div class="input-wrapper">
+                <input type="text" id="details-street" name="streetAddress" placeholder="123 Neubrutalist St" required>
+              </div>
+            </div>
+
+            <div style="display: flex; gap: 10px; margin-bottom: 20px;">
+              <div class="form-group" style="flex: 1; margin-bottom: 0;">
+                <label for="details-city">City</label>
+                <div class="input-wrapper">
+                  <input type="text" id="details-city" name="city" placeholder="Bengaluru" required>
+                </div>
+              </div>
+              <div class="form-group" style="flex: 1; margin-bottom: 0;">
+                <label for="details-state">State</label>
+                <div class="custom-select-wrapper" id="custom-state-wrapper">
+                  <div class="custom-select-trigger" id="custom-state-trigger">
+                    <span id="custom-state-display">Select State</span>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                  </div>
+                  <div class="custom-options" id="custom-state-options">
+                    <div class="custom-option" data-value="Andhra Pradesh">Andhra Pradesh</div>
+                    <div class="custom-option" data-value="Arunachal Pradesh">Arunachal Pradesh</div>
+                    <div class="custom-option" data-value="Assam">Assam</div>
+                    <div class="custom-option" data-value="Bihar">Bihar</div>
+                    <div class="custom-option" data-value="Chhattisgarh">Chhattisgarh</div>
+                    <div class="custom-option" data-value="Goa">Goa</div>
+                    <div class="custom-option" data-value="Gujarat">Gujarat</div>
+                    <div class="custom-option" data-value="Haryana">Haryana</div>
+                    <div class="custom-option" data-value="Himachal Pradesh">Himachal Pradesh</div>
+                    <div class="custom-option" data-value="Jharkhand">Jharkhand</div>
+                    <div class="custom-option" data-value="Karnataka">Karnataka</div>
+                    <div class="custom-option" data-value="Kerala">Kerala</div>
+                    <div class="custom-option" data-value="Madhya Pradesh">Madhya Pradesh</div>
+                    <div class="custom-option" data-value="Maharashtra">Maharashtra</div>
+                    <div class="custom-option" data-value="Manipur">Manipur</div>
+                    <div class="custom-option" data-value="Meghalaya">Meghalaya</div>
+                    <div class="custom-option" data-value="Mizoram">Mizoram</div>
+                    <div class="custom-option" data-value="Nagaland">Nagaland</div>
+                    <div class="custom-option" data-value="Odisha">Odisha</div>
+                    <div class="custom-option" data-value="Punjab">Punjab</div>
+                    <div class="custom-option" data-value="Rajasthan">Rajasthan</div>
+                    <div class="custom-option" data-value="Sikkim">Sikkim</div>
+                    <div class="custom-option" data-value="Tamil Nadu">Tamil Nadu</div>
+                    <div class="custom-option" data-value="Telangana">Telangana</div>
+                    <div class="custom-option" data-value="Tripura">Tripura</div>
+                    <div class="custom-option" data-value="Uttar Pradesh">Uttar Pradesh</div>
+                    <div class="custom-option" data-value="Uttarakhand">Uttarakhand</div>
+                    <div class="custom-option" data-value="West Bengal">West Bengal</div>
+                    <div class="custom-option" data-value="Delhi">Delhi</div>
+                  </div>
+                </div>
+                <input type="hidden" id="details-state" name="state" required>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="details-pincode">Pincode</label>
+              <div class="input-wrapper">
+                <input type="text" id="details-pincode" name="pincode" placeholder="560001" required pattern="\d{6}" maxlength="6">
+              </div>
+              <small class="help-text">Where other swipers can pick up items from you.</small>
+            </div>
+
+            <div class="form-group">
+              <label for="details-bio">Bio / About You</label>
+              <div class="input-wrapper">
+                <textarea id="details-bio" name="bio" placeholder="Tell us about what you collect or share..." rows="3" style="width: 100%; font-family: inherit; font-size: inherit; padding: 10px; border: var(--border-width) solid var(--card-border); border-radius: 4px; box-shadow: 2px 2px 0 var(--card-border); outline: none; background: var(--input-bg); color: var(--text-primary); box-sizing: border-box; resize: vertical;"></textarea>
+              </div>
+            </div>
+
+            <button type="submit" id="btn-details-submit" class="submit-btn success-color">
+              <span>Save & Continue</span>
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </button>
+          </form>
+
+          <div class="form-footer">
+            <button type="button" id="btn-skip-details" class="text-link text-center" style="font-weight: bold; width: 100%; border: none; background: none; cursor: pointer; text-decoration: underline; color: var(--color-black);">Skip for now</button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+      <p>&copy; 2026 Rummage Inc. All rights reserved.</p>
+    </footer>
+
+  </div>
+
+  <!-- Script logic -->
+  <script type="module" src="js/details.js"></script>
+</body>
+</html>

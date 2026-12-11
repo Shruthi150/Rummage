@@ -1,0 +1,20 @@
+{
+  "name": "rummage",
+  "version": "1.0.0",
+  "description": "Rummage - sign up & login page prototype",
+  "main": "server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "cors": "^2.8.5",
+    "dotenv": "^17.4.2",
+    "express": "^4.19.2",
+    "mongoose": "^9.6.3",
+    "nodemailer": "^8.0.10",
+    "multer": "^1.4.5-latest"
+  }
+}

@@ -1,0 +1,153 @@
+/* Style Variables and Themes — Retro Arcade Palette */
+:root[data-theme="light"] {
+  --bg-gradient: linear-gradient(160deg, #fff5e6 0%, #ffe8f0 45%, #e8f4ff 100%);
+  --bg-app: #fff8ee;
+  --card-bg: #fffdf8;
+  --card-border: #1a1a2e;
+  --border-width: 3.5px;
+  --shadow-offset: 6px;
+  --card-shadow: var(--shadow-offset) var(--shadow-offset) 0 var(--card-border);
+  --text-primary: #1a1a2e;
+  --text-secondary: #4a3f6b;
+  --text-light: #7a6f96;
+  --accent-violet: #7c3aed;
+  --accent-violet-light: #ede9fe;
+  --accent-teal: #0d9488;
+  --accent-teal-light: #ccfbf1;
+  --accent-yellow: #f59e0b;
+  --accent-pink: #ec4899;
+  --accent-orange: #f97316;
+  --accent-danger: #ef4444;
+  --accent-danger-light: #fee2e2;
+  --input-bg: #ffffff;
+  --input-border: #1a1a2e;
+  --input-focus: #7c3aed;
+  --input-focus-shadow: rgba(124, 58, 237, 0.2);
+  --retro-chrome: #ffd700;
+  --blob-1-color: rgba(236, 72, 153, 0.15);
+  --blob-2-color: rgba(13, 148, 136, 0.15);
+  --blob-3-color: rgba(249, 115, 22, 0.12);
+  --header-bg: rgba(255, 253, 248, 0.92);
+  --modal-overlay-bg: rgba(26, 26, 46, 0.55);
+  --divider-color: rgba(26, 26, 46, 0.12);
+  --grid-dot: rgba(26, 26, 46, 0.06);
+  --scanline-color: rgba(26, 26, 46, 0.03);
+}
+
+:root[data-theme="dark"] {
+  --bg-gradient: linear-gradient(160deg, #0f0a1a 0%, #1a0a2e 50%, #0a1628 100%);
+  --bg-app: #0f0a1a;
+  --card-bg: #1a1230;
+  --card-border: #ff6ec7;
+  --border-width: 3.5px;
+  --shadow-offset: 6px;
+  --card-shadow: var(--shadow-offset) var(--shadow-offset) 0 #00f5d4;
+  --text-primary: #fef3ff;
+  --text-secondary: #c4b5fd;
+  --text-light: #9ca3af;
+  --accent-violet: #a78bfa;
+  --accent-violet-light: rgba(167, 139, 250, 0.18);
+  --accent-teal: #00f5d4;
+  --accent-teal-light: rgba(0, 245, 212, 0.15);
+  --accent-yellow: #ffd60a;
+  --accent-pink: #ff6ec7;
+  --accent-orange: #ff9f1c;
+  --accent-danger: #ff6b6b;
+  --accent-danger-light: rgba(255, 107, 107, 0.15);
+  --input-bg: #120d22;
+  --input-border: #ff6ec7;
+  --input-focus: #00f5d4;
+  --input-focus-shadow: rgba(0, 245, 212, 0.25);
+  --retro-chrome: #ffd60a;
+  --blob-1-color: rgba(255, 110, 199, 0.2);
+  --blob-2-color: rgba(0, 245, 212, 0.18);
+  --blob-3-color: rgba(255, 214, 10, 0.12);
+  --header-bg: rgba(15, 10, 26, 0.9);
+  --modal-overlay-bg: rgba(0, 0, 0, 0.75);
+  --divider-color: rgba(255, 110, 199, 0.15);
+  --grid-dot: rgba(255, 110, 199, 0.08);
+  --scanline-color: rgba(0, 245, 212, 0.04);
+}
+
+/* Reset and Global Styles */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  transition: background-color 0.4s ease, border-color 0.4s ease, color 0.3s ease;
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE and Edge */
+}
+
+*::-webkit-scrollbar {
+  display: none; /* Chrome, Safari and Opera */
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg-gradient);
+  background-attachment: fixed;
+  color: var(--text-primary);
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  line-height: 1.5;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: radial-gradient(var(--grid-dot) 1px, transparent 1px);
+  background-size: 22px 22px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    var(--scanline-color) 2px,
+    var(--scanline-color) 4px
+  );
+  pointer-events: none;
+  z-index: 9998;
+  opacity: 0.5;
+}
+
+/* Hidden Class */
+.hidden {
+  display: none !important;
+}
+
+/* Flex utilities */
+.flex-column {
+  display: flex;
+  flex-direction: column;
+}
+
+.main-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.margin-top-3 {
+  margin-top: 1.5rem;
+}
+
+.margin-top-4 {
+  margin-top: 3rem;
+}

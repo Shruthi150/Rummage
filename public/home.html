@@ -1,0 +1,1076 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rummage - Dashboard</title>
+  <meta name="description" content="Manage your Rummage profile and find treasures.">
+
+  <!-- Google Fonts for Modern Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bungee&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap"
+    rel="stylesheet">
+
+  <!-- Theme Setup Script -->
+  <script type="module" src="js/theme.js"></script>
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <!-- Background Decorative Shapes -->
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+
+  <!-- App Wrapper -->
+  <div class="app-container">
+
+    <!-- Mobile-Flowing FAB Containers (Fixed on desktop, static on mobile) -->
+    <div id="mobile-fab-wrapper" class="mobile-fab-wrapper">
+      <!-- Swipe FAB and Chat Bubble Container -->
+      <div id="swipe-fab-container" class="swipe-fab-container">
+        <div class="swipe-chat-bubble">
+          An item is gonna be with you for longer than your <span class="highlight-pink">situationship</span>.<br>
+          So swipe & find your <span class="highlight-teal">"one"</span>!
+        </div>
+        <button id="fab-swipe-trigger" class="fab-btn-left" aria-label="Rummage Swipe">
+          🎲
+        </button>
+      </div>
+
+      <!-- FLOATING ACTION BUTTON (FAB) IN BOTTOM RIGHT + CHAT BUBBLE -->
+      <div id="create-fab-container" class="create-fab-container">
+        <div class="create-chat-bubble">
+          Tired of your things? Someone else might want them!<br>
+          <span class="highlight-violet">Add your listing here!</span>
+        </div>
+        <button id="fab-create-listing" class="fab-btn" aria-label="List a new item">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Top Navigation Bar -->
+    <header class="main-header">
+      <div class="logo-area" id="logo-home-link" role="button" tabindex="0">
+        <svg class="logo-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          <path d="M11 7a4 4 0 0 0-4 4"></path>
+        </svg>
+        <span class="logo-text">Rummage</span>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <nav class="header-nav">
+        <button id="nav-tab-home" class="nav-tab active">Home</button>
+        <button id="nav-tab-my-listings" class="nav-tab">My Listings</button>
+        <button id="nav-tab-wishlist" class="nav-tab">Wish List</button>
+        <button id="nav-tab-chat" class="nav-tab">Chat</button>
+      </nav>
+
+      <!-- Right Side Controls (Profile & Swiping Theme Switch) -->
+      <div class="header-right-controls">
+        <!-- Swiping Theme Toggle Slider -->
+        <div class="theme-swipe-container" title="Swipe to change theme!">
+          <svg class="slider-icon sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+          </svg>
+          <label class="theme-swipe-switch">
+            <input type="checkbox" id="theme-swipe-input">
+            <span class="theme-swipe-slider"></span>
+          </label>
+          <svg class="slider-icon moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </div>
+
+        <button id="nav-tab-profile" class="profile-icon-btn" aria-label="View profile details">
+          <div class="avatar-mini" id="profile-avatar-mini">U</div>
+        </button>
+      </div>
+    </header>
+
+    <!-- Notification Overlay -->
+    <div id="toast-notification" class="toast hidden" role="alert">
+      <span id="toast-message">Notification message</span>
+    </div>
+
+    <!-- Main Content Area -->
+    <main class="main-content flex-column">
+
+      <!-- ==========================================
+           1. HOME TAB PANEL (SEARCH & BROWSE LISTINGS)
+           ========================================== -->
+      <div id="panel-home" class="tab-panel active">
+
+        <!-- Neubrutalist Marquee -->
+        <div class="marquee-container">
+          <div class="marquee-text">
+            <span class="pacman">ᗧ</span> <span class="dot">•</span> <span class="dot">•</span> <span
+              class="dot">•</span> <span class="ghost-teal">ᗣ</span> <span class="dot">•</span> <span
+              class="dot">•</span> <span class="dot">•</span> ✦ SITUATIONSHIPS ARE TEMPORARY, PRE-LOVED TREASURES ARE
+            FOREVER ✦ SWIPE & FIND YOUR MEANT TO BE ✦ BROWSE COOL ITEMS ✦
+            <span class="pacman">ᗧ</span> <span class="dot">•</span> <span class="dot">•</span> <span
+              class="dot">•</span> <span class="ghost-pink">ᗣ</span> <span class="dot">•</span> <span
+              class="dot">•</span> <span class="dot">•</span> ✦ SITUATIONSHIPS ARE TEMPORARY, PRE-LOVED TREASURES ARE
+            FOREVER ✦ SWIPE & FIND YOUR MEANT TO BE ✦ BROWSE COOL ITEMS ✦
+            <span class="pacman">ᗧ</span> <span class="dot">•</span> <span class="dot">•</span> <span
+              class="dot">•</span> <span class="ghost-teal">ᗣ</span> <span class="dot">•</span> <span
+              class="dot">•</span> <span class="dot">•</span> ✦ SITUATIONSHIPS ARE TEMPORARY, PRE-LOVED TREASURES ARE
+            FOREVER ✦ SWIPE & FIND YOUR MEANT TO BE ✦ BROWSE COOL ITEMS ✦
+          </div>
+        </div>
+
+        <!-- Center Large Search Bar -->
+        <div class="search-section-wrapper">
+          <h2 class="search-fun-title">Search for what your heart desires ✦</h2>
+          <div class="search-section">
+            <div class="search-bar-wrapper">
+              <svg class="search-input-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <input type="text" id="search-input" placeholder="Search Rummage listings... (e.g. Polaroid, Schwinn)"
+                autocomplete="off">
+            </div>
+            
+            <div style="margin-top: 15px; display: flex; flex-direction: column; align-items: center; gap: 15px; justify-content: center; max-width: 300px; margin-left: auto; margin-right: auto;">
+              
+              <!-- State Filter Dropdown -->
+              <div class="custom-select-wrapper" id="filter-state-wrapper" style="width: 100%;">
+                <div class="custom-select-trigger" id="filter-state-trigger">
+                  <span id="filter-state-display">Filter by State (Optional)</span>
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                </div>
+                <div class="custom-options" id="filter-state-options">
+                  <div class="custom-option" data-value="">All States</div>
+                  <div class="custom-option" data-value="Andhra Pradesh">Andhra Pradesh</div>
+                  <div class="custom-option" data-value="Arunachal Pradesh">Arunachal Pradesh</div>
+                  <div class="custom-option" data-value="Assam">Assam</div>
+                  <div class="custom-option" data-value="Bihar">Bihar</div>
+                  <div class="custom-option" data-value="Chhattisgarh">Chhattisgarh</div>
+                  <div class="custom-option" data-value="Goa">Goa</div>
+                  <div class="custom-option" data-value="Gujarat">Gujarat</div>
+                  <div class="custom-option" data-value="Haryana">Haryana</div>
+                  <div class="custom-option" data-value="Himachal Pradesh">Himachal Pradesh</div>
+                  <div class="custom-option" data-value="Jharkhand">Jharkhand</div>
+                  <div class="custom-option" data-value="Karnataka">Karnataka</div>
+                  <div class="custom-option" data-value="Kerala">Kerala</div>
+                  <div class="custom-option" data-value="Madhya Pradesh">Madhya Pradesh</div>
+                  <div class="custom-option" data-value="Maharashtra">Maharashtra</div>
+                  <div class="custom-option" data-value="Manipur">Manipur</div>
+                  <div class="custom-option" data-value="Meghalaya">Meghalaya</div>
+                  <div class="custom-option" data-value="Mizoram">Mizoram</div>
+                  <div class="custom-option" data-value="Nagaland">Nagaland</div>
+                  <div class="custom-option" data-value="Odisha">Odisha</div>
+                  <div class="custom-option" data-value="Punjab">Punjab</div>
+                  <div class="custom-option" data-value="Rajasthan">Rajasthan</div>
+                  <div class="custom-option" data-value="Sikkim">Sikkim</div>
+                  <div class="custom-option" data-value="Tamil Nadu">Tamil Nadu</div>
+                  <div class="custom-option" data-value="Telangana">Telangana</div>
+                  <div class="custom-option" data-value="Tripura">Tripura</div>
+                  <div class="custom-option" data-value="Uttar Pradesh">Uttar Pradesh</div>
+                  <div class="custom-option" data-value="Uttarakhand">Uttarakhand</div>
+                  <div class="custom-option" data-value="West Bengal">West Bengal</div>
+                  <div class="custom-option" data-value="Delhi">Delhi</div>
+                </div>
+              </div>
+              <input type="hidden" id="filter-state" name="stateFilter" value="">
+              
+              <!-- Pincode Toggle -->
+              <div style="display: flex; align-items: center; gap: 10px;">
+                <label class="toggle-switch">
+                  <input type="checkbox" id="toggle-pincode-filter">
+                  <span class="slider"></span>
+                </label>
+                <span style="font-weight: bold; font-size: 0.9rem; color: var(--text-primary);">Show listings in my pincode only</span>
+              </div>
+              
+            </div>
+          </div>
+        </div>
+
+        <!-- OR Divider -->
+        <div class="search-or-divider">
+          <span class="or-line"></span>
+          <span class="or-text">or</span>
+          <span class="or-line"></span>
+        </div>
+
+        <!-- Browse By Categories (Vertical Stack of Nice Boxes) -->
+        <div class="categories-vertical-section">
+          <h3 class="categories-fun-subtitle">Know what you want? Search in specific categories!</h3>
+          <div class="categories-vertical-list" id="category-filter-list">
+            <button class="category-box" data-category="All">
+              <span>🎲 All Categories</span>
+              <span class="box-arrow">&rarr;</span>
+            </button>
+            <button class="category-box" data-category="Audio & Sound">
+              <span>🎵 Audio & Sound</span>
+              <span class="box-arrow">&rarr;</span>
+            </button>
+            <button class="category-box" data-category="Video Games">
+              <span>🎮 Video Games</span>
+              <span class="box-arrow">&rarr;</span>
+            </button>
+            <button class="category-box" data-category="Cameras & Film">
+              <span>📷 Cameras & Film</span>
+              <span class="box-arrow">&rarr;</span>
+            </button>
+            <button class="category-box" data-category="Sporting Goods">
+              <span>⚽ Sporting Goods</span>
+              <span class="box-arrow">&rarr;</span>
+            </button>
+            <button class="category-box" data-category="Home & Decor">
+              <span>🏠 Home & Decor</span>
+              <span class="box-arrow">&rarr;</span>
+            </button>
+            <button class="category-box" data-category="Retro Fashion">
+              <span>👕 Retro Fashion</span>
+              <span class="box-arrow">&rarr;</span>
+            </button>
+            <button class="category-box" data-category="Books & Comics">
+              <span>📚 Books & Comics</span>
+              <span class="box-arrow">&rarr;</span>
+            </button>
+            <button class="category-box" data-category="Musical Instruments">
+              <span>🎸 Musical Instruments</span>
+              <span class="box-arrow">&rarr;</span>
+            </button>
+            <button class="category-box" data-category="Toys & Hobbies">
+              <span>🧸 Toys & Hobbies</span>
+              <span class="box-arrow">&rarr;</span>
+            </button>
+            <button class="category-box" data-category="Bicycles & Ride-ons">
+              <span>🚲 Bicycles & Ride-ons</span>
+              <span class="box-arrow">&rarr;</span>
+            </button>
+            <button class="category-box" data-category="Other">
+              <span>🔮 Other</span>
+              <span class="box-arrow">&rarr;</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Listings Results Grid (Hidden by Default) -->
+        <div id="listings-results-section" class="listings-results-section hidden margin-top-4">
+          <div class="feed-header-panel">
+            <div>
+              <h3 id="feed-results-title">✦ Active Listings</h3>
+              <p class="feed-sub" id="search-results-count">Select a category above to browse treasures...</p>
+            </div>
+            <div class="sort-wrapper">
+              <div class="custom-select-wrapper" id="sort-filter-wrapper" style="min-width: 220px; z-index: 10;">
+                <div class="custom-select-trigger" id="sort-filter-trigger" style="padding: 0.6rem 1rem; border-color: var(--accent-violet);">
+                  <span id="sort-filter-display" style="font-size: 0.9rem; font-weight: 700;">Sort: Newest</span>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                </div>
+                <div class="custom-options" id="sort-filter-options" style="font-size: 0.9rem;">
+                  <div class="custom-option active" data-value="date-desc">Date: Newest</div>
+                  <div class="custom-option" data-value="date-asc">Date: Oldest</div>
+                  <div class="custom-option" data-value="price-asc">Price: Low to High</div>
+                  <div class="custom-option" data-value="price-desc">Price: High to Low</div>
+                  <div class="custom-option" data-value="cond-desc">Condition: Best to Worst</div>
+                  <div class="custom-option" data-value="cond-asc">Condition: Worst to Best</div>
+                  <div class="custom-option" data-value="pop-desc">Popularity: High to Low</div>
+                  <div class="custom-option" data-value="pop-asc">Popularity: Low to High</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- PODIUM CONTAINER -->
+          <div id="podium-container" class="margin-top-3 hidden"></div>
+
+          <div id="listings-feed-grid" class="listings-grid-container margin-top-3">
+            <!-- Populated dynamically -->
+          </div>
+
+          <!-- GO BACK TO SEARCH BUTTON -->
+          <div style="text-align: center; margin-top: 2rem; margin-bottom: 1rem;">
+            <button id="btn-back-to-search" class="modal-btn secondary-color hidden" style="padding: 0.75rem 1.5rem;">↑ Go back to search</button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ==========================================
+           2. RUMMAGE SWIPE TAB PANEL (GAMIFIED SWIPER)
+           ========================================== -->
+      <div id="panel-swipe" class="tab-panel hidden"></div>
+
+      <!-- ==========================================
+           3. MY LISTINGS TAB PANEL
+           ========================================== -->
+      <div id="panel-my-listings" class="tab-panel hidden">
+        <div class="tab-panel-header">
+          <h2>My Listings 📦</h2>
+          <p>Browse and track items you are selling on Rummage</p>
+        </div>
+        
+        <h3 class="margin-top-3">My Active Listings</h3>
+        <div id="my-listings-grid" class="listings-grid-container margin-top-2">
+          <!-- User listings populated by JS -->
+        </div>
+
+        <h3 class="margin-top-4">My Sold Listings</h3>
+        <div id="my-sold-listings-grid" class="listings-grid-container margin-top-2">
+          <!-- Sold listings populated by JS -->
+        </div>
+      </div>
+
+      <!-- ==========================================
+           4. WISHLIST TAB PANEL
+           ========================================== -->
+      <div id="panel-wishlist" class="tab-panel hidden">
+        <div class="tab-panel-header">
+          <h2>My Wish List ❤️</h2>
+          <p>Items you liked and saved while rummaging</p>
+
+          <div class="wishlist-filter-container margin-top-2">
+            <label for="wishlist-category-filter" class="wishlist-filter-label">Filter by Category:</label>
+            <select id="wishlist-category-filter" class="wishlist-category-select">
+              <option value="All">All Categories 🎲</option>
+              <option value="Audio & Sound">🎵 Audio & Sound</option>
+              <option value="Video Games">🎮 Video Games</option>
+              <option value="Cameras & Film">📷 Cameras & Film</option>
+              <option value="Sporting Goods">⚽ Sporting Goods</option>
+              <option value="Home & Decor">🏠 Home & Decor</option>
+              <option value="Retro Fashion">👕 Retro Fashion</option>
+              <option value="Books & Comics">📚 Books & Comics</option>
+              <option value="Musical Instruments">🎸 Musical Instruments</option>
+              <option value="Toys & Hobbies">🧸 Toys & Hobbies</option>
+              <option value="Bicycles & Ride-ons">🚲 Bicycles & Ride-ons</option>
+              <option value="Other">🔮 Other</option>
+            </select>
+          </div>
+        </div>
+        <div id="wishlist-grid" class="listings-grid-container margin-top-3">
+          <!-- Saved listings populated by JS -->
+        </div>
+      </div>
+
+      <!-- ==========================================
+           5. PROFILE TAB PANEL
+           ========================================== -->
+      <div id="panel-profile" class="tab-panel hidden">
+        <div class="tab-panel-header">
+          <h2>My Rummage Profile</h2>
+          <p>Edit and manage your account settings and details</p>
+        </div>
+
+        <div class="profile-card margin-top-3 max-width-profile">
+          <div class="profile-card-header">
+            <div class="avatar-large" id="profile-avatar">U</div>
+            <div>
+              <h3 id="profile-display-name">User Full Name</h3>
+              <span class="username-badge" id="profile-display-username">@username</span>
+            </div>
+          </div>
+
+          <hr class="card-divider">
+
+          <form id="form-profile-edit" class="profile-edit-form" novalidate>
+            <div class="form-group">
+              <label for="profile-edit-name">Full Name</label>
+              <div class="input-wrapper">
+                <input type="text" id="profile-edit-name" name="name" required>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="profile-edit-username">Username</label>
+              <div class="input-wrapper">
+                <input type="text" id="profile-edit-username" name="username" required>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="profile-edit-email">Email Address</label>
+              <div class="input-wrapper">
+                <input type="email" id="profile-edit-email" name="email" required>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="profile-edit-phone">Phone Number</label>
+              <div class="input-wrapper">
+                <input type="text" id="profile-edit-phone" name="phone" required>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="profile-edit-street">Street Address</label>
+              <div class="input-wrapper">
+                <input type="text" id="profile-edit-street" name="streetAddress">
+              </div>
+            </div>
+
+            <div style="display: flex; gap: 10px; margin-bottom: 20px;">
+              <div class="form-group" style="flex: 1; margin-bottom: 0;">
+                <label for="profile-edit-city">City</label>
+                <div class="input-wrapper">
+                  <input type="text" id="profile-edit-city" name="city">
+                </div>
+              </div>
+              <div class="form-group" style="flex: 1; margin-bottom: 0;">
+                <label for="profile-edit-state">State</label>
+                <div class="custom-select-wrapper" id="profile-state-wrapper">
+                  <div class="custom-select-trigger" id="profile-state-trigger">
+                    <span id="profile-state-display">Select State</span>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                  </div>
+                  <div class="custom-options" id="profile-state-options">
+                    <div class="custom-option" data-value="Andhra Pradesh">Andhra Pradesh</div>
+                    <div class="custom-option" data-value="Arunachal Pradesh">Arunachal Pradesh</div>
+                    <div class="custom-option" data-value="Assam">Assam</div>
+                    <div class="custom-option" data-value="Bihar">Bihar</div>
+                    <div class="custom-option" data-value="Chhattisgarh">Chhattisgarh</div>
+                    <div class="custom-option" data-value="Goa">Goa</div>
+                    <div class="custom-option" data-value="Gujarat">Gujarat</div>
+                    <div class="custom-option" data-value="Haryana">Haryana</div>
+                    <div class="custom-option" data-value="Himachal Pradesh">Himachal Pradesh</div>
+                    <div class="custom-option" data-value="Jharkhand">Jharkhand</div>
+                    <div class="custom-option" data-value="Karnataka">Karnataka</div>
+                    <div class="custom-option" data-value="Kerala">Kerala</div>
+                    <div class="custom-option" data-value="Madhya Pradesh">Madhya Pradesh</div>
+                    <div class="custom-option" data-value="Maharashtra">Maharashtra</div>
+                    <div class="custom-option" data-value="Manipur">Manipur</div>
+                    <div class="custom-option" data-value="Meghalaya">Meghalaya</div>
+                    <div class="custom-option" data-value="Mizoram">Mizoram</div>
+                    <div class="custom-option" data-value="Nagaland">Nagaland</div>
+                    <div class="custom-option" data-value="Odisha">Odisha</div>
+                    <div class="custom-option" data-value="Punjab">Punjab</div>
+                    <div class="custom-option" data-value="Rajasthan">Rajasthan</div>
+                    <div class="custom-option" data-value="Sikkim">Sikkim</div>
+                    <div class="custom-option" data-value="Tamil Nadu">Tamil Nadu</div>
+                    <div class="custom-option" data-value="Telangana">Telangana</div>
+                    <div class="custom-option" data-value="Tripura">Tripura</div>
+                    <div class="custom-option" data-value="Uttar Pradesh">Uttar Pradesh</div>
+                    <div class="custom-option" data-value="Uttarakhand">Uttarakhand</div>
+                    <div class="custom-option" data-value="West Bengal">West Bengal</div>
+                    <div class="custom-option" data-value="Delhi">Delhi</div>
+                  </div>
+                </div>
+                <input type="hidden" id="profile-edit-state" name="state" required>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="profile-edit-pincode">Pincode</label>
+              <div class="input-wrapper">
+                <input type="text" id="profile-edit-pincode" name="pincode" pattern="\d{6}" maxlength="6">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="profile-edit-bio">Bio / About You</label>
+              <div class="input-wrapper">
+                <textarea id="profile-edit-bio" name="bio" rows="3" style="width: 100%; font-family: inherit; font-size: inherit; padding: 10px; border: var(--border-width) solid var(--card-border); border-radius: 4px; box-shadow: 2px 2px 0 var(--card-border); outline: none; background: var(--input-bg); color: var(--text-primary); box-sizing: border-box; resize: vertical;"></textarea>
+              </div>
+            </div>
+
+            <button type="submit" id="btn-profile-save" class="submit-btn success-color margin-top-2">
+              <span>Save Changes</span>
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
+                <polyline points="17 21 17 13 7 13 7 21"></polyline>
+                <polyline points="7 3 7 8 15 8"></polyline>
+              </svg>
+            </button>
+          </form>
+
+          <hr class="card-divider">
+
+          <div class="home-actions">
+            <button id="btn-logout" class="logout-btn">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                <polyline points="16 17 21 12 16 7"></polyline>
+                <line x1="21" y1="12" x2="9" y2="12"></line>
+              </svg>
+              <span>Log Out</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==========================================
+           6. CHAT TAB PANEL (INBOX WORK IN PROGRESS)
+           ========================================== -->
+      <div id="panel-chat" class="tab-panel hidden">
+        <div class="tab-panel-header">
+          <h2>Inbox & Chat 💬</h2>
+          <p>Connect with other swipers to arrange trade pick-ups</p>
+        </div>
+
+        <div class="chat-container margin-top-3">
+          <!-- Left Column: Conversations List -->
+          <div class="chat-sidebar chat-clickable">
+            <div class="sidebar-search chat-clickable">
+              <input type="text" id="chat-search-input" placeholder="Search chats..." class="chat-clickable">
+            </div>
+            
+            <div id="chat-inbox-list" class="conversations-list chat-clickable">
+              <!-- Dynamic conversations will be inserted here -->
+            </div>
+          </div>
+
+          <!-- Right Column: Message View pane -->
+          <div class="chat-pane chat-clickable" style="position: relative; overflow: hidden;">
+            <!-- Diagonal Overlay for Chat Functionality Reversion -->
+            <div id="chat-progress-overlay" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: var(--modal-overlay-bg); z-index: 100; display: flex; align-items: center; justify-content: center; backdrop-filter: blur(2px);">
+              <div style="background: var(--accent-yellow); border: 4px solid var(--text-primary); box-shadow: 8px 8px 0 var(--text-primary); transform: rotate(-15deg); padding: 2rem 3rem; border-radius: 20px; font-family: 'Bungee', cursive; font-size: 2rem; color: #1a1a2e; text-align: center;">
+                Still in Progress,<br>Sorry :(
+              </div>
+            </div>
+
+            <!-- Chat Pane Header -->
+            <div id="chat-pane-header" class="chat-pane-header chat-clickable hidden">
+              <div id="chat-active-avatar" class="conversation-avatar chat-clickable">--</div>
+              <div class="chat-user-details chat-clickable">
+                <h4 id="chat-active-username" class="chat-clickable">Select a conversation</h4>
+              </div>
+            </div>
+
+            <!-- Messages Stream -->
+            <div id="chat-messages-stream" class="chat-messages chat-clickable">
+              <!-- Dynamic messages will be inserted here -->
+            </div>
+            <div class="chat-input-bar chat-clickable">
+              <button class="chat-addon-btn chat-clickable" aria-label="Add attachment">+</button>
+              <input type="text" id="chat-message-input" placeholder="Type your message..." class="chat-input chat-clickable" disabled>
+              <button id="chat-send-btn" class="chat-send-btn chat-clickable" disabled>
+                <span>Send</span>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="chat-clickable">
+                  <line x1="22" y1="2" x2="11" y2="13" class="chat-clickable"></line>
+                  <polygon points="22 2 15 22 11 13 2 9 22 2" class="chat-clickable"></polygon>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- MINI GAME SECTION -->
+        <div class="mini-game-container margin-top-4" style="text-align: center; padding-bottom: 2rem;">
+          <h3 style="font-family: 'Bungee', cursive; color: var(--accent-pink);">As an apology here's a silly little game</h3>
+          <p style="margin-bottom: 1rem;">Use arrow keys to move!</p>
+          <canvas id="snake-game" width="400" height="400" style="border: 4px solid var(--text-primary); border-radius: 8px; background: var(--input-bg); box-shadow: 6px 6px 0 var(--text-primary); margin: 0 auto; display: block; max-width: 100%;"></canvas>
+          
+          <!-- MOBILE D-PAD -->
+          <div id="snake-dpad" class="mobile-dpad">
+            <div></div>
+            <button id="dpad-up" class="dpad-btn" aria-label="Up">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"></line><polyline points="5 12 12 5 19 12"></polyline></svg>
+            </button>
+            <div></div>
+            <button id="dpad-left" class="dpad-btn" aria-label="Left">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+            </button>
+            <button id="dpad-down" class="dpad-btn" aria-label="Down">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><polyline points="19 12 12 19 5 12"></polyline></svg>
+            </button>
+            <button id="dpad-right" class="dpad-btn" aria-label="Right">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+            </button>
+          </div>
+
+          <div style="margin-top: 1rem;">
+            <button id="start-snake-btn" class="submit-btn" style="background-color: var(--accent-cyan); color: #1a1a2e; border: 3px solid var(--text-primary); box-shadow: 4px 4px 0 var(--text-primary); font-weight: bold; width: auto; display: inline-block;">Start Game</button>
+            <span id="snake-score" style="margin-left: 1rem; font-weight: bold; font-family: 'Bungee', cursive; font-size: 1.2rem;">Score: 0</span>
+          </div>
+        </div>
+
+      </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+      <p>&copy; 2026 Rummage Inc. All rights reserved.</p>
+    </footer>
+
+  </div>
+
+  <!-- FABs moved to top of app-container -->
+
+  <!-- POPUP MODAL: CREATE LISTING -->
+  <div id="listing-modal" class="modal-overlay hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>List Pre-loved Treasure </h3>
+        <button id="btn-close-list-modal" class="close-btn" aria-label="Close modal">&times;</button>
+      </div>
+      <form id="form-create-listing" novalidate enctype="multipart/form-data">
+        <input type="file" id="listingImages" name="images" multiple accept="image/jpeg,image/png" style="display:none;" />
+        <div class="modal-body">
+          <div class="form-group">
+            <label for="list-name">Item Name</label>
+            <div class="input-wrapper">
+              <input type="text" id="list-name" name="name" placeholder="e.g. Retro Boombox" required>
+            </div>
+          </div>
+
+          <div class="form-group-row">
+            <div class="form-group">
+              <label for="list-price">Price (Rs)</label>
+              <div class="input-wrapper">
+                <input type="text" id="list-price" name="price" placeholder="e.g. Rs 40" required>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="list-condition-trigger">Condition</label>
+              <div class="custom-select-wrapper" id="list-condition-wrapper">
+                <div class="custom-select-trigger" id="list-condition-trigger">
+                  <span id="list-condition-display">Select Condition</span>
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                </div>
+                <div class="custom-options" id="list-condition-options">
+                  <div class="custom-option" data-value="New">New</div>
+                  <div class="custom-option" data-value="Like New">Like New</div>
+                  <div class="custom-option" data-value="Excellent">Excellent</div>
+                  <div class="custom-option" data-value="Good">Good</div>
+                  <div class="custom-option" data-value="Fair">Fair</div>
+                  <div class="custom-option" data-value="Poor">Poor</div>
+                </div>
+              </div>
+              <input type="hidden" id="list-condition" name="condition" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="list-category">Category</label>
+            <div class="custom-select-wrapper" id="list-category-wrapper">
+              <div class="custom-select-trigger" id="list-category-trigger">
+                <span id="list-category-display">Select Category</span>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </div>
+              <div class="custom-options" id="list-category-options">
+                <div class="custom-option" data-value="Audio & Sound">Audio & Sound</div>
+                <div class="custom-option" data-value="Video Games">Video Games</div>
+                <div class="custom-option" data-value="Cameras & Film">Cameras & Film</div>
+                <div class="custom-option" data-value="Sporting Goods">Sporting Goods</div>
+                <div class="custom-option" data-value="Home & Decor">Home & Decor</div>
+                <div class="custom-option" data-value="Retro Fashion">Retro Fashion</div>
+                <div class="custom-option" data-value="Books & Comics">Books & Comics</div>
+                <div class="custom-option" data-value="Musical Instruments">Musical Instruments</div>
+                <div class="custom-option" data-value="Toys & Hobbies">Toys & Hobbies</div>
+                <div class="custom-option" data-value="Bicycles & Ride-ons">Bicycles & Ride-ons</div>
+                <div class="custom-option" data-value="Other">Other</div>
+              </div>
+            </div>
+            <input type="hidden" id="list-category" name="category" required>
+          </div>
+
+          <div class="form-group">
+            <label for="list-desc">Item Description</label>
+            <div class="input-wrapper">
+              <input type="text" id="list-desc" name="desc" placeholder="e.g. Vintage sound blaster with tape deck"
+                required>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer" style="display: flex; gap: 12px; justify-content: flex-end; width: 100%;">
+          <button type="button" id="btn-upload-images" class="modal-btn secondary-color">Upload Images 📷</button>
+          <button type="submit" class="modal-btn">Publish Listing</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- POPUP MODAL: EDIT LISTING -->
+  <div id="edit-listing-modal" class="modal-overlay hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Edit Listing</h3>
+        <button id="btn-close-edit-modal" class="close-btn" aria-label="Close modal">&times;</button>
+      </div>
+      <form id="form-edit-listing" novalidate enctype="multipart/form-data">
+        <input type="hidden" id="edit-listing-id" name="id">
+        <input type="file" id="listingImagesEdit" name="images" multiple accept="image/jpeg,image/png" style="display:none;" />
+        <div class="modal-body">
+          <div class="form-group">
+            <label for="edit-name">Item Name</label>
+            <div class="input-wrapper">
+              <input type="text" id="edit-name" name="name" required>
+            </div>
+          </div>
+          <div class="form-group-row">
+            <div class="form-group">
+              <label for="edit-price">Price (Rs)</label>
+              <div class="input-wrapper">
+                <input type="text" id="edit-price" name="price" required>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="edit-condition-trigger">Condition</label>
+              <div class="custom-select-wrapper" id="edit-condition-wrapper">
+                <div class="custom-select-trigger" id="edit-condition-trigger">
+                  <span id="edit-condition-display">Select Condition</span>
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                </div>
+                <div class="custom-options" id="edit-condition-options">
+                  <div class="custom-option" data-value="New">New</div>
+                  <div class="custom-option" data-value="Like New">Like New</div>
+                  <div class="custom-option" data-value="Excellent">Excellent</div>
+                  <div class="custom-option" data-value="Good">Good</div>
+                  <div class="custom-option" data-value="Fair">Fair</div>
+                  <div class="custom-option" data-value="Poor">Poor</div>
+                </div>
+              </div>
+              <input type="hidden" id="edit-condition" name="condition" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="edit-category">Category</label>
+            <div class="custom-select-wrapper" id="edit-category-wrapper">
+              <div class="custom-select-trigger" id="edit-category-trigger">
+                <span id="edit-category-display">Select Category</span>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </div>
+              <div class="custom-options" id="edit-category-options">
+                <div class="custom-option" data-value="Audio & Sound">Audio & Sound</div>
+                <div class="custom-option" data-value="Video Games">Video Games</div>
+                <div class="custom-option" data-value="Cameras & Film">Cameras & Film</div>
+                <div class="custom-option" data-value="Sporting Goods">Sporting Goods</div>
+                <div class="custom-option" data-value="Home & Decor">Home & Decor</div>
+                <div class="custom-option" data-value="Retro Fashion">Retro Fashion</div>
+                <div class="custom-option" data-value="Books & Comics">Books & Comics</div>
+                <div class="custom-option" data-value="Musical Instruments">Musical Instruments</div>
+                <div class="custom-option" data-value="Toys & Hobbies">Toys & Hobbies</div>
+                <div class="custom-option" data-value="Bicycles & Ride-ons">Bicycles & Ride-ons</div>
+                <div class="custom-option" data-value="Other">Other</div>
+              </div>
+            </div>
+            <input type="hidden" id="edit-category" name="category" required>
+          </div>
+          <div class="form-group">
+            <label>Images (Max 3)</label>
+            <div id="edit-images-container" style="display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 10px;">
+              <!-- Images will be rendered here dynamically -->
+            </div>
+            <button type="button" id="btn-edit-upload-images" class="modal-btn secondary-color" style="width: 100%;">Add New Image 📷</button>
+          </div>
+          <div class="form-group">
+            <label for="edit-desc">Item Description</label>
+            <div class="input-wrapper">
+              <input type="text" id="edit-desc" name="desc" required>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer" style="display: flex; gap: 12px; justify-content: flex-end; width: 100%;">
+          <button type="submit" class="modal-btn">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- POPUP MODAL: LISTING DETAILED VIEW -->
+  <div id="detail-modal" class="modal-overlay hidden" role="dialog" aria-modal="true">
+    <div class="modal-card detail-modal-card">
+      <div class="modal-header">
+        <h3 id="detail-item-title">Item Name</h3>
+        <button id="photoIcon" class="photo-icon" title="View Photos">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2H2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2z"/>
+            <path d="M6 14v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-4"/>
+            <circle cx="5.5" cy="5.5" r="1.5"/>
+            <path d="M2 10l3-3 4 4 3-3 2 2"/>
+          </svg>
+        </button>
+        <button id="btn-close-detail-modal" class="close-btn" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="detail-header-panel">
+          <div id="detail-item-icon-wrapper" class="detail-icon-box">
+            <!-- Icon rendered dynamically -->
+          </div>
+          <div class="detail-primary-info">
+            <span id="detail-item-category" class="detail-tag category-tag">Category</span>
+            <span id="detail-item-condition" class="detail-tag condition-tag">Condition</span>
+            <span id="detail-item-wishlist-count" class="detail-tag" style="background: var(--accent-pink); color: #fff;">❤️ 0 wishlists</span>
+            <h4 id="detail-item-price">Rs 0.00</h4>
+            <p id="detail-item-seller">Listed by @seller</p>
+          </div>
+        </div>
+
+        <hr class="card-divider">
+
+        <div class="detail-description-section">
+          <h5 class="detail-section-title">Item Description</h5>
+          <p id="detail-item-desc">Detailed listing description will be inserted here.</p>
+        </div>
+      </div>
+      <div class="modal-footer detail-modal-actions" id="detail-modal-footer" style="display: flex; gap: 10px; justify-content: flex-end;">
+        <button id="btn-detail-report" class="modal-btn danger-color">Report 🚩</button>
+        <button id="btn-detail-contact" class="modal-btn" style="background: var(--accent-violet);">Contact User</button>
+        <button id="btn-detail-add-wishlist" class="modal-btn success-color">Add to Wishlist ❤️</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- POPUP MODAL: IMAGE UPLOAD -->
+  <div id="image-upload-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" style="z-index: 100000;">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Select Images</h3>
+        <button id="btn-close-upload-modal" class="close-btn" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="modal-body" style="text-align: center;">
+        <p style="margin-bottom: 1rem; color: var(--text-secondary);">Limit of 3 images.</p>
+        <div id="upload-dropzone" class="upload-dropzone" tabindex="0" role="button">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom: 1rem; color: var(--text-primary);">
+            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+            <circle cx="8.5" cy="8.5" r="1.5"/>
+            <polyline points="21 15 16 10 5 21"/>
+          </svg>
+          <p style="margin:0; font-size: 1.1rem; color: var(--text-primary);"><strong>Click here to browse</strong></p>
+        </div>
+        <ul id="upload-file-list" class="upload-file-list">
+          <!-- Selected files will appear here dynamically -->
+        </ul>
+      </div>
+      <div class="modal-footer" style="justify-content: center;">
+        <button type="button" id="btn-confirm-uploads" class="modal-btn secondary-color" style="width: 100%;">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- POPUP MODAL: IMAGE CAROUSEL -->
+  <div id="imageCarouselModal" class="modal-overlay hidden" role="dialog" aria-modal="true" style="z-index: 100000;">
+    <div class="modal-card carousel-modal-card">
+      <div class="modal-header">
+        <h3>Product Gallery</h3>
+        <button id="btn-close-carousel-modal" class="close-btn" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="carousel-container">
+          <div class="carousel-wrapper">
+            <img id="carouselImage" class="carousel-img" src="" alt="Product Image">
+          </div>
+          <button id="carouselPrev" class="carousel-nav-btn prev-btn" aria-label="Previous image">&#9664;</button>
+          <button id="carouselNext" class="carousel-nav-btn next-btn" aria-label="Next image">&#9654;</button>
+        </div>
+        <div class="carousel-indicators" id="carouselIndicators">
+          <!-- Indicators rendered dynamically -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- POPUP DIALOG: NO IMAGES FOR THIS LISTING -->
+  <div id="no-images-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" style="z-index: 100001;">
+    <div class="modal-card no-images-card">
+      <div class="modal-header">
+        <h3>Info</h3>
+        <button id="btn-close-no-images" class="close-btn" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="modal-body text-center" style="display: flex; flex-direction: column; align-items: center; gap: 1rem; padding: 1.5rem 0;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="var(--accent-pink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 64px; height: 64px;">
+          <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+          <circle cx="8.5" cy="8.5" r="1.5"/>
+          <polyline points="21 15 16 10 5 21"/>
+        </svg>
+        <p style="font-size: 1.1rem; font-weight: 700; color: var(--text-dark);">No images for this listing</p>
+      </div>
+      <div class="modal-footer" style="display: flex; justify-content: center;">
+        <button id="btn-no-images-ok" class="modal-btn secondary-color" style="width: 100px;">OK</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- POPUP MODAL: STOP SWIPING DIALOG CHOICE -->
+  <div id="stop-swiping-modal" class="modal-overlay hidden" role="dialog" aria-modal="true">
+    <div class="modal-card stop-swiping-modal-card">
+      <div class="modal-header">
+        <h3>Leaving Swiper? 🎲</h3>
+        <button id="btn-close-stop-modal" class="close-btn" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="modal-body text-center">
+        <p class="stop-modal-text">What would you like to do next?</p>
+      </div>
+      <div class="modal-footer stop-modal-actions">
+        <button id="btn-stop-review-wishlist" class="modal-btn success-color">Review Wishlist ❤️</button>
+        <button id="btn-stop-go-home" class="modal-btn secondary-color">I am tired, take me home 🏠</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- POPUP MODAL: CONTACT WARNING DIALOG -->
+  <div id="contact-warning-modal" class="modal-overlay hidden" role="dialog" aria-modal="true">
+    <div class="modal-card stop-swiping-modal-card" style="border: 4px solid var(--text-primary); box-shadow: 12px 12px 0 var(--text-primary); background: var(--card-bg);">
+      <div class="modal-header" style="background: var(--accent-yellow); border-bottom: 4px solid var(--text-primary); padding: 15px;">
+        <h3 style="font-family: 'Bungee', cursive; color: #1a1a2e;">Hold up! 🚨</h3>
+        <button id="btn-close-contact-warning" class="close-btn" aria-label="Close modal" style="color: #1a1a2e;">&times;</button>
+      </div>
+      <div class="modal-body text-center" style="padding: 30px;">
+        <p style="font-size: 1.1rem; font-weight: 600; margin-bottom: 10px;">You're about to contact the seller!</p>
+        <p style="color: var(--text-secondary); font-size: 0.95rem;">By clicking confirm, we will share your <strong>Email Address</strong> with the person who made this listing so they can reach out to you directly.</p>
+        <div style="margin-top: 15px; display: flex; align-items: center; justify-content: center; gap: 10px;">
+          <label class="toggle-switch">
+            <input type="checkbox" id="toggle-share-phone">
+            <span class="slider"></span>
+          </label>
+          <span style="font-weight: bold; font-size: 0.9rem; color: var(--text-primary);">Share my phone number too</span>
+        </div>
+        <p style="font-size: 1.5rem; margin-top: 15px;">📧 🤝 📦</p>
+      </div>
+      <div class="modal-footer stop-modal-actions" style="border-top: 4px solid var(--text-primary); padding: 15px; display: flex; gap: 10px; justify-content: center;">
+        <button id="btn-confirm-contact" class="modal-btn success-color" style="flex: 1;">Yes, Share It!</button>
+        <button id="btn-cancel-contact" class="modal-btn secondary-color" style="flex: 1;">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- POPUP MODAL: MARK SOLD -->
+  <div id="sold-modal" class="modal-overlay hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Listing Sold! 🎉</h3>
+        <button id="btn-close-sold-modal" class="close-btn" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="modal-body" style="padding-bottom: 0;">
+        <p style="margin-bottom: 15px; font-weight: 500;">Was it sold to someone on the site?</p>
+        
+        <div id="sold-to-dropdown-section" class="form-group hidden">
+          <label>Select User</label>
+          <div class="custom-select-wrapper" id="sold-to-wrapper">
+            <div class="custom-select-trigger" id="sold-to-trigger">
+              <span id="sold-to-display">-- Select who bought it --</span>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </div>
+            <div class="custom-options" id="sold-to-options">
+              <!-- Dynamically populated -->
+            </div>
+          </div>
+          <input type="hidden" id="sold-to-input" value="">
+          <p style="font-size: 0.8rem; color: var(--text-tertiary); margin-top: 8px;">We will notify the others who contacted you that the item is no longer available.</p>
+        </div>
+      </div>
+      
+      <div class="modal-footer" style="display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap;">
+        <button id="btn-sold-yes" class="modal-btn success-color" style="flex: 1;">Yes, it was sold to...</button>
+        <button id="btn-sold-no" class="modal-btn secondary-color" style="flex: 1;">No, just delete it</button>
+        <button id="btn-sold-confirm" class="modal-btn success-color hidden" style="flex: 1;">Confirm Sale & Notify</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- POPUP MODAL: EMAIL UPDATE OTP VERIFICATION -->
+  <div id="email-update-otp-modal" class="modal-overlay hidden" role="dialog" aria-modal="true">
+    <div class="modal-card" style="max-width: 400px; text-align: center;">
+      <div class="modal-header">
+        <h3>Verify New Email</h3>
+        <button id="btn-close-email-otp-modal" class="close-btn" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p style="margin-bottom: 20px; font-weight: 500;">Please enter the 6-digit verification code sent to your new email address.</p>
+        <form id="form-verify-email" novalidate>
+          <div class="form-group">
+            <div class="input-wrapper">
+              <input type="text" id="email-otp-code" placeholder="000000" maxlength="6" style="text-align: center; font-size: 1.5rem; letter-spacing: 0.5rem;" required>
+            </div>
+          </div>
+          <div class="modal-footer" style="display: flex; gap: 12px; justify-content: flex-end; width: 100%; margin-top: 15px;">
+            <button type="submit" class="modal-btn" style="width: 100%;">Verify & Save</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- POPUP MODAL: DELETE CONFIRMATION -->
+  <div id="delete-modal" class="modal-overlay hidden" role="dialog" aria-modal="true">
+    <div class="modal-card" style="max-width: 400px;">
+      <div class="modal-header">
+        <h3>Delete Listing? 🗑️</h3>
+        <button id="btn-close-delete-modal" class="close-btn" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p style="margin-bottom: 15px; font-weight: 500;">Are you sure you want to delete this listing?</p>
+        <p style="font-size: 0.9rem; color: var(--text-tertiary);">This action cannot be undone and the item will be permanently removed from your active listings.</p>
+      </div>
+      <div class="modal-footer" style="display: flex; gap: 10px; justify-content: flex-end;">
+        <button id="btn-delete-cancel" class="modal-btn secondary-color">Cancel</button>
+        <button id="btn-delete-confirm" class="modal-btn" style="background: var(--accent-danger); color: #fff;">Yes, Delete It</button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- POPUP MODAL: REPORT LISTING -->
+  <div id="report-modal" class="modal-overlay hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>KAREN ALERT (kidding ofc) 🚩</h3>
+        <button id="btn-close-report-modal" class="close-btn" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p style="margin-bottom: 15px; font-weight: 500;">Why are you reporting this listing?</p>
+        
+        <div class="form-group">
+          <label>Reason</label>
+          <div class="custom-select-wrapper" id="report-reason-wrapper">
+            <div class="custom-select-trigger" id="report-reason-trigger">
+              <span id="report-reason-display">Select Reason</span>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </div>
+            <div class="custom-options" id="report-reason-options">
+              <div class="custom-option" data-value="Incorrect Category">Incorrect Category</div>
+              <div class="custom-option" data-value="Fake Looking">Fake Looking / Suspicious</div>
+              <div class="custom-option" data-value="Offensive Content">Offensive Content</div>
+              <div class="custom-option" data-value="Other">Other</div>
+            </div>
+          </div>
+          <input type="hidden" id="report-reason-input" value="">
+<div id="report-issue-container" class="hidden">
+  <div class="form-group">
+    <label for="report-issue-input">Your Complaint</label>
+    <textarea id="report-issue-input" rows="3" placeholder="Explain why you're mad..."></textarea>
+  </div>
+</div>
+
+  <!-- POPUP MODAL: IMAGE CAROUSEL -->
+  <div id="imageCarouselModal" class="modal-overlay hidden" role="dialog" aria-modal="true">
+    <div class="modal-card carousel-modal-card">
+      <div class="modal-header">
+        <h3>Images</h3>
+        <button id="btn-close-carousel-modal" class="close-btn" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="modal-body" style="display:flex; align-items:center; justify-content:center; position:relative;">
+        <button id="carouselPrev" class="carousel-nav left" style="position:absolute; left:10px;">←</button>
+        <img id="carouselImage" src="" alt="Listing Image" style="max-width:100%; max-height:80vh; border-radius:8px;" />
+        <button id="carouselNext" class="carousel-nav right" style="position:absolute; right:10px;">→</button>
+      </div>
+    </div>
+  </div>          <p style="font-size: 0.8rem; color: var(--text-tertiary); margin-top: 8px;">This will be sent to the Rummage moderation team for review.</p>
+        </div>
+      </div>
+      
+      <div class="modal-footer" style="display: flex; justify-content: flex-end;">
+        <button id="btn-report-submit" class="modal-btn" style="background: var(--accent-danger); color: #fff;">Submit Report</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Script logic -->
+  <script type="module" src="js/home.js"></script>
+</body>
+
+</html>

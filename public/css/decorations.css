@@ -1,0 +1,377 @@
+/* Floating Decorative Blobs */
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  z-index: 1;
+  pointer-events: none;
+  animation: floatBlob 20s infinite alternate ease-in-out;
+}
+
+.blob-1 {
+  width: 450px;
+  height: 450px;
+  background: var(--blob-1-color);
+  top: -10%;
+  left: -10%;
+}
+
+.blob-2 {
+  width: 500px;
+  height: 500px;
+  background: var(--blob-2-color);
+  bottom: -15%;
+  right: -5%;
+  animation-delay: -5s;
+  animation-duration: 25s;
+}
+
+.blob-3 {
+  width: 350px;
+  height: 350px;
+  background: var(--blob-3-color);
+  top: 40%;
+  left: 60%;
+  animation-delay: -10s;
+  animation-duration: 18s;
+}
+
+@keyframes floatBlob {
+  0% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(50px, -40px) scale(1.1); }
+  100% { transform: translate(-30px, 60px) scale(0.9); }
+}
+
+/* Application Layout Container */
+.app-container {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  z-index: 2;
+  padding: 1.5rem;
+}
+
+@media (max-width: 767px) {
+  body {
+    background-attachment: scroll;
+  }
+
+  .blob {
+    filter: blur(55px);
+    opacity: 0.75;
+  }
+
+  .blob-1 {
+    width: 280px;
+    height: 280px;
+    top: -8%;
+    left: -18%;
+  }
+
+  .blob-2 {
+    width: 320px;
+    height: 320px;
+    bottom: -18%;
+    right: -18%;
+  }
+
+  .blob-3 {
+    width: 220px;
+    height: 220px;
+    top: 38%;
+    left: 52%;
+  }
+
+  .app-container {
+    padding: 1rem 1rem 4.5rem;
+  }
+
+  .main-footer {
+    padding: 1.5rem 0 0.5rem;
+    font-size: 0.75rem;
+  }
+}
+
+/* Typography Fonts styling */
+h2, h3, h4, .choice-card h3, .showcase-header h2, .form-header h2,
+.home-hero h2, .deck-card-info h3, .listing-card-header h4,
+.swipe-card-info-header h4, .deck-empty-state h4, .modal-header h3,
+.detail-primary-info h4, .tab-panel-header h2, .feed-header-panel h3 {
+  font-family: 'Bungee', cursive;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+}
+
+.hero-badge {
+  background: var(--accent-yellow);
+  color: var(--text-primary);
+  border: var(--border-width) solid var(--card-border);
+  box-shadow: var(--shadow-offset) var(--shadow-offset) 0 var(--card-border);
+  font-weight: 700;
+  padding: 0.4rem 1rem;
+  border-radius: 99px;
+  font-size: 0.85rem;
+  letter-spacing: 0.05rem;
+  display: inline-block;
+  margin-bottom: 1.25rem;
+}
+
+/* Neubrutalist Scrolling Marquee */
+.marquee-container {
+  width: 100%;
+  overflow: hidden;
+  background: linear-gradient(90deg, var(--retro-chrome), var(--accent-yellow));
+  border: var(--border-width) solid var(--card-border);
+  padding: 0.65rem 0;
+  font-family: 'Bungee', cursive;
+  font-size: 0.95rem;
+  color: #1a1a2e;
+  white-space: nowrap;
+  box-shadow: var(--card-shadow);
+  margin-bottom: 2rem;
+  border-radius: 8px;
+  position: relative;
+  z-index: 10;
+}
+
+.marquee-text {
+  display: inline-block;
+  animation: marquee 35s linear infinite;
+  padding-left: 100%;
+}
+
+@keyframes marquee {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-100%, 0, 0); }
+}
+
+/* Dice spin animation */
+@keyframes dice-spin {
+  0% { transform: rotate(0deg) scale(1); }
+  50% { transform: rotate(180deg) scale(1.2); }
+  100% { transform: rotate(360deg) scale(1); }
+}
+
+.fab-btn-left:hover {
+  display: inline-block;
+  animation: dice-spin 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Neubrutalist Card active wobble click indicator */
+@keyframes card-wobble {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-2deg); }
+  75% { transform: rotate(2deg); }
+}
+
+.listing-feed-card:active {
+  animation: card-wobble 0.22s ease-in-out;
+}
+
+/* Colorful Pac-man Marquee Emojis */
+.pacman {
+  color: #ffd60a;
+  display: inline-block;
+  font-size: 1.35rem;
+  text-shadow: 2px 2px 0 #1a1a2e;
+  animation: pacman-mouth 0.4s steps(2) infinite;
+}
+.dot {
+  color: var(--accent-pink);
+  display: inline-block;
+  font-size: 1.15rem;
+  margin: 0 0.2rem;
+  animation: dot-pulse 1.5s ease-in-out infinite alternate;
+}
+.ghost-teal {
+  color: var(--accent-teal);
+  display: inline-block;
+  font-size: 1.35rem;
+  text-shadow: 2px 2px 0 #1a1a2e;
+}
+.ghost-pink {
+  color: var(--accent-pink);
+  display: inline-block;
+  font-size: 1.35rem;
+  text-shadow: 2px 2px 0 #1a1a2e;
+}
+@keyframes pacman-mouth {
+  0%, 100% { transform: scaleX(1); }
+  50% { transform: scaleX(0.85); }
+}
+@keyframes dot-pulse {
+  from { opacity: 0.6; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1.15); }
+}
+
+/* Floating Create Listing Button Container (FAB + Chat bubble) */
+.create-fab-container {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  z-index: 1000;
+  pointer-events: none;
+}
+
+.create-fab-container .fab-btn {
+  position: relative;
+  pointer-events: auto;
+}
+
+.fab-btn {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent-violet) 0%, var(--accent-pink) 100%);
+  color: #ffffff;
+  border: var(--border-width) solid var(--card-border);
+  box-shadow: var(--shadow-offset) var(--shadow-offset) 0 var(--card-border);
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.fab-btn:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: calc(var(--shadow-offset) + 2px) calc(var(--shadow-offset) + 2px) 0 var(--card-border);
+}
+
+.fab-btn svg {
+  width: 28px;
+  height: 28px;
+}
+
+.create-chat-bubble {
+  position: absolute;
+  right: 54px;
+  bottom: 66px;
+  background: var(--card-bg);
+  border: var(--border-width) solid var(--card-border);
+  border-radius: 24px;
+  padding: 0.95rem 1.35rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  width: 240px;
+  box-shadow: var(--card-shadow);
+  pointer-events: auto;
+  line-height: 1.5;
+  animation: floatBubbleRight 4s infinite ease-in-out;
+  transform-origin: bottom right;
+}
+
+/* Down-right pointing arrow for the bottom-right bubble */
+.create-chat-bubble::after {
+  content: '';
+  position: absolute;
+  bottom: -11px;
+  right: 14px;
+  border-width: 12px 12px 0 0;
+  border-style: solid;
+  border-color: var(--card-border) transparent;
+  display: block;
+  width: 0;
+  transform: rotate(45deg);
+}
+
+.create-chat-bubble::before {
+  content: '';
+  position: absolute;
+  bottom: -8px;
+  right: 16px;
+  border-width: 10px 10px 0 0;
+  border-style: solid;
+  border-color: var(--card-bg) transparent;
+  display: block;
+  width: 0;
+  transform: rotate(45deg);
+  z-index: 1;
+}
+
+.highlight-violet {
+  color: var(--accent-violet);
+  font-family: 'Bungee', cursive;
+  font-size: 0.8rem;
+  text-shadow: 1px 1px 0 rgba(0,0,0,0.1);
+}
+
+@keyframes floatBubbleRight {
+  0% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-6px) rotate(-1deg); }
+  100% { transform: translateY(0px) rotate(0deg); }
+}
+
+.create-fab-container:hover .create-chat-bubble {
+  animation-play-state: paused;
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 6px 6px 0 var(--card-border);
+}
+
+/* ==========================================================================
+   LANDING PAGE HERO CENTERING & FORMATTING STYLES
+   ========================================================================== */
+.hero-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  width: 100%;
+  max-width: 800px;
+  margin: auto;
+  flex: 1;
+}
+
+.hero-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-bottom: 3rem;
+  width: 100%;
+}
+
+.hero-title {
+  font-family: 'Bungee', cursive;
+  font-size: 5.5rem;
+  margin: 0 0 1rem 0;
+  line-height: 1.1;
+  text-transform: uppercase;
+  background: linear-gradient(120deg, var(--accent-pink), var(--accent-violet), var(--accent-teal));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(4px 4px 0 var(--card-border));
+}
+
+@media (max-width: 640px) {
+  .hero-title {
+    font-size: 3.5rem;
+  }
+}
+
+.hero-tagline {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  max-width: 580px;
+  line-height: 1.5;
+  margin: 0 auto;
+}
+
+.tagline-highlight {
+  color: var(--accent-pink);
+  font-family: 'Bungee', cursive;
+  font-size: 1.2rem;
+  text-shadow: 1px 1px 0 rgba(0,0,0,0.15);
+}
+
+.choice-cards-container {
+  margin: 0 auto;
+  justify-content: center;
+}
+
+
